@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آموزش تعاملی ویندوز ۱۰</title>
+<meta name="claude:search" content="آموزش تعاملی فارسی آشنایی با سیستم عامل ویندوز ۱۰. شامل درس‌هایی درباره منوی Start، دسکتاپ، نوار فعالیت، پنجره‌ها، فایل و پوشه، Control Panel و Task Manager همراه با تمرین و آزمون. شبیه یک دوره آموزش کامپیوتر.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--sf:#fff;--ink:#14202e;--mut:#5a6b7d;--ac:#0b6bcb;--ac2:#e8a317;--ok:#1b8a4b;--bad:#c23b3b;--bd:#d3dce6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--sf:#18232f;--ink:#e6edf4;--mut:#93a3b5;--ac:#5aa7ff;--ac2:#f0b83a;--ok:#4cc27d;--bad:#ff7a7a;--bd:#2b3a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--sf:#18232f;--ink:#e6edf4;--mut:#93a3b5;--ac:#5aa7ff;--ac2:#f0b83a;--ok:#4cc27d;--bad:#ff7a7a;--bd:#2b3a4a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+header{padding:22px 20px 14px;max-width:1100px;margin:auto}
+h1{margin:0;font-size:1.7rem;font-weight:800}
+header p{margin:4px 0 12px;color:var(--mut)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.wrap{max-width:1100px;margin:auto;display:grid;grid-template-columns:230px 1fr;gap:18px;padding:0 20px 40px}
+nav{position:sticky;top:10px;align-self:start;display:flex;flex-direction:column;gap:6px}
+nav button{font:inherit;text-align:right;background:var(--sf);color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:6px}
+nav button[aria-current=true]{border-color:var(--ac);box-shadow:inset -4px 0 0 var(--ac);font-weight:600}
+nav .done::after{content:"✓";color:var(--ok);font-weight:800}
+main{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:24px;min-width:0}
+h2{margin-top:0;font-size:1.4rem}
+h3{margin:22px 0 6px}
+p,li{max-width:70ch}
+kbd{background:var(--bg);border:1px solid var(--bd);border-bottom-width:3px;border-radius:5px;padding:0 7px;font-family:inherit;direction:ltr;display:inline-block}
+.box{border:1px dashed var(--bd);border-radius:10px;padding:14px;margin:14px 0}
+.box>b:first-child{display:block;margin-bottom:6px;color:var(--ac)}
+button.b{font:inherit;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+button.g{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:6px 14px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.steps{list-style:none;padding:0}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.steps li::before{content:"";flex:none;width:20px;height:20px;margin-top:6px;border:2px solid var(--ac);border-radius:50%}
+.steps li.on::before{background:var(--ok);border-color:var(--ok)}
+.steps li.on{color:var(--mut);text-decoration:line-through}
+/* desktop sim */
+.desk{position:relative;direction:ltr;height:260px;border-radius:10px;background:linear-gradient(135deg,#143a63,#2c7fb8 60%,#6cc0d8);overflow:hidden;max-width:560px}
+.desk .win{position:absolute;left:90px;top:30px;right:50px;bottom:48px;background:#f4f7fa;border-radius:4px;box-shadow:0 6px 20px #0006;color:#223}
+.desk .win small{display:block;background:#2b5f9e;color:#fff;padding:2px 8px}
+.desk .tb{position:absolute;left:0;right:0;bottom:0;height:34px;background:#101820e0;display:flex;align-items:center;gap:6px;padding:0 6px}
+.hs{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ac2);color:#111;border:2px solid #fff;font:700 13px Tahoma;cursor:pointer;padding:0}
+.hs.on{background:#fff;transform:scale(1.25)}
+.info{min-height:70px;background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:10px}
+/* trainer */
+.chal{font-size:1.1rem;font-weight:600}
+.res{min-height:30px;font-weight:600}.ok{color:var(--ok)}.no{color:var(--bad)}
+/* files */
+.files{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.f{user-select:none;border:2px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer;background:var(--bg)}
+.f.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 18%,transparent)}
+/* tm */
+table{border-collapse:collapse;width:100%;direction:ltr;text-align:left}
+td,th{border-bottom:1px solid var(--bd);padding:6px 10px}
+tr.sel{background:color-mix(in srgb,var(--ac) 18%,transparent)}tr[data-n]{cursor:pointer}
+input[type=search]{font:inherit;width:100%;padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink)}
+.cp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.cp div{border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:.92rem}.cp b{display:block;direction:ltr;text-align:right}
+/* quiz */
+.q{margin:12px 0}.q button{display:block;width:100%;text-align:right;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;margin:5px 0;cursor:pointer}
+.q button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,transparent)}.q button.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.pg{display:flex;justify-content:space-between;margin-top:22px}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}nav button{white-space:nowrap}main{padding:16px}}
+@media print{nav,.pg{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>آموزش تعاملی ویندوز ۱۰</h1>
+<p>هشت درس کوتاه با تمرین عملی؛ هر درس را با آزمون پایانی کامل کنید.</p>
+<div class="bar" role="progressbar" aria-label="پیشرفت"><i id="pb"></i></div>
+</header>
+<div class="wrap"><nav id="nav" aria-label="درس‌ها"></nav><main id="main"></main></div>
+<script>
+const L=[];
+const $=(s,r=document)=>r.querySelector(s);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+
+L.push({t:'منوی Start، Lock و جستجو',h:`
+<p>ویندوز ۱۰ جدیدترین نسخه ویندوز در این کتاب است و ترکیبی از رابط کاربری ویندوز ۷ و ۸ دارد؛ هم برای رایانه‌های رومیزی و لپ‌تاپ و هم برای تبلت مناسب است.</p>
+<h3>صفحه Lock</h3>
+<p>پس از روشن شدن رایانه، صفحه Lock نمایش داده می‌شود. روی آن کلیک کنید، نام کاربری و تصویر شما ظاهر می‌شود. گذرواژه را بنویسید و <kbd>Enter</kbd> بزنید.</p>
+<h3>صفحه Start و تایل‌ها</h3>
+<p>صفحه Start همه برنامه‌های مورد نیاز را به‌صورت <b>تایل</b> (کاشی) نشان می‌دهد. هر تایل می‌تواند یک برنامه، یک پوشه، یک وب‌سایت یا یک سند باشد. برای باز کردن Start کلید <kbd>Win</kbd> را بزنید.</p>
+<div class="box"><b>جستجو (Search)</b><p>کلیدهای <kbd>Win</kbd>+<kbd>Q</kbd> را بزنید، یا در Start شروع به تایپ کنید؛ پنجره جستجو باز می‌شود. نام فایل یا برنامه را بنویسید و <kbd>Enter</kbd> را فشار دهید.</p></div>
+<div class="box"><b>تمرین</b><ul class="steps"><li>کلید Win را برای باز کردن Start بزنید</li><li>یک تایل را پیدا کنید</li><li>نام یک برنامه را جستجو کنید</li></ul></div>`,
+q:[['تایل در صفحه Start چیست؟',['یک برنامه، پوشه یا وب‌سایت به شکل کاشی','فقط یک عکس','نوار فعالیت'],0],['کدام کلیدها پنجره Search را باز می‌کنند؟',['Win+Q','Ctrl+Q','Alt+S'],0]]});
+
+L.push({t:'رمز، PIN و حساب مایکروسافت',h:`
+<p>هنگام نصب ویندوز ۱۰ از شما خواسته می‌شود یک گذرواژه تایپ کنید. بعداً هم می‌توانید آن را عوض کنید.</p>
+<p><b>PIN</b> (شماره شناسایی شخصی) یک عدد چهاررقمی برای ورود به ویندوز است. <b>گذرواژه تصویری</b> هم یعنی با چند حرکت روی یک تصویر (کلیک، خط، دایره) وارد شوید.</p>
+<div class="box"><b>مسیر تنظیم</b><ul class="steps"><li>در منوی Start عبارت Settings را جستجو کنید</li><li>روی Accounts کلیک کنید</li><li>گزینه Sign-in options را انتخاب کنید</li><li>گذرواژه، PIN یا گذرواژه تصویری را ایجاد، تغییر یا حذف کنید</li></ul></div>
+<h3>حساب مایکروسافت</h3>
+<p>حساب مایکروسافت با یک ایمیل ساخته می‌شود و به سرویس‌هایی مثل Hotmail، Live ID، Xbox Live و Zune دسترسی می‌دهد. هنگام ورود به ویندوز می‌توانید با <b>حساب محلی</b> یا <b>حساب مایکروسافت</b> وارد شوید.</p>`,
+q:[['PIN چند رقم دارد؟',['چهار','هشت','دو'],0],['تنظیمات ورود در کدام بخش Settings است؟',['Accounts ← Sign-in options','Privacy','Network'],0]]});
+
+L.push({t:'آشنایی با دسکتاپ',h:`
+<p>روی عددها کلیک کنید تا هر بخش دسکتاپ توضیح داده شود.</p>
+<div class="desk" id="desk">
+<div class="win"><small>File Explorer</small><p style="margin:10px;font:12px Tahoma">Pictures · Videos · Computer</p></div>
+<div class="tb"><span style="color:#fff;font:12px Tahoma">⊞ &nbsp; e &nbsp; 🗂</span><span style="color:#fff;margin-left:auto;font:12px Tahoma">12:30 PM</span></div></div>
+<div class="info" id="di">یکی از عددها را انتخاب کنید.</div>`,
+q:[['فایل حذف‌شده ابتدا به کجا می‌رود؟',['Recycle Bin','Wallpaper','Taskbar'],0],['زمان و تاریخ در کدام بخش دیده می‌شود؟',['ناحیه Notification','Wallpaper','پوشه‌ها'],0]]});
+
+L.push({t:'نوار فعالیت و شخصی‌سازی',h:`
+<p><b>نوار فعالیت (Taskbar)</b> پایین دسکتاپ است و برنامه‌های باز، زمان، تاریخ و ابزارها را نشان می‌دهد. با راست‌کلیک روی آن، منوی Toolbars و بقیه تنظیمات باز می‌شود.</p>
+<div class="box"><b>سنجاق کردن برنامه به نوار فعالیت</b><ul class="steps"><li>در Start روی تایل برنامه راست‌کلیک کنید</li><li>گزینه Pin to taskbar را بزنید</li></ul></div>
+<div class="box"><b>تغییر ارتفاع نوار</b><ul class="steps"><li>راست‌کلیک ← Lock the taskbar را بردارید</li><li>لبه بالای نوار را بکشید</li><li>دوباره Lock the taskbar را بزنید</li></ul></div>
+<div class="box"><b>تغییر پس‌زمینه</b><ul class="steps"><li>روی دسکتاپ راست‌کلیک ← Personalize</li><li>از Background یکی از گزینه‌های Picture، Solid color یا Slideshow را بزنید</li><li>با Browse تصویر دلخواه را انتخاب کنید</li></ul></div>
+<p>برای تغییر تم، از منوی Themes یک تم انتخاب کنید؛ تم، پس‌زمینه، رنگ و صداها را یکجا عوض می‌کند.</p>`,
+q:[['قبل از تغییر ارتفاع نوار فعالیت باید چه کرد؟',['قفل آن را برداشت','آن را حذف کرد','رایانه را خاموش کرد'],0],['تنظیمات تصویر پس‌زمینه از کدام گزینه است؟',['Personalize','Task Manager','Recycle'],0]]});
+
+L.push({t:'کار با پنجره‌ها',h:`
+<p>ویندوز یعنی «پنجره». هر پنجره نوار عنوان دارد، با دکمه‌های Minimize، Maximize و Close در گوشه بالا. دکمه‌های <b>Back</b> و <b>Forward</b> بین صفحه‌ها حرکت می‌کنند، <b>Refresh</b> صفحه را بازسازی می‌کند.</p>
+<p>برای باز کردن File Explorer کلیدهای <kbd>Win</kbd>+<kbd>E</kbd> را بزنید. برای جابه‌جایی بین پنجره‌ها <kbd>Alt</kbd>+<kbd>Tab</kbd> را فشار دهید.</p>
+<div class="box"><b>تمرین کلیدهای میان‌بر</b><p>کلیدها را روی صفحه‌کلید بزنید.</p>
+<div class="chal" id="kc"></div><div class="res" id="kr"></div>
+<button class="g" id="ks">نمایش پاسخ</button> <button class="b" id="kn">سؤال بعد</button></div>`,
+q:[['کدام کلیدها پنجره‌ها را جابه‌جا می‌کنند؟',['Alt+Tab','Ctrl+Z','Win+D'],0],['Refresh چه می‌کند؟',['صفحه را بازسازی می‌کند','فایل را حذف می‌کند','پنجره را می‌بندد'],0]]});
+
+L.push({t:'مدیریت فایل‌ها و پوشه‌ها',h:`
+<p>File Explorer فایل‌ها را در ساختار درختی (درایو ← پوشه ← زیرپوشه) نشان می‌دهد. برای تمرین گزینش، در زیر فایل‌ها را انتخاب کنید:</p>
+<ul><li>یک فایل: روی آن کلیک کنید</li><li>چند فایل پشت‌سرهم: کلیک اول، سپس <kbd>Shift</kbd> + کلیک آخر</li><li>چند فایل پراکنده: <kbd>Ctrl</kbd> + کلیک روی هرکدام</li><li>همه: <kbd>Ctrl</kbd>+<kbd>A</kbd></li></ul>
+<div class="files" id="fl"></div>
+<p id="fs" class="res"></p>
+<button class="g" id="sa">Select all</button> <button class="g" id="sn">Select none</button> <button class="g" id="si">Invert selection</button>
+<h3>کپی، جابه‌جایی، حذف، تغییر نام</h3>
+<ul><li>کپی: <kbd>Ctrl</kbd>+<kbd>C</kbd> سپس در مقصد <kbd>Ctrl</kbd>+<kbd>V</kbd></li><li>جابه‌جایی: <kbd>Ctrl</kbd>+<kbd>X</kbd> سپس <kbd>Ctrl</kbd>+<kbd>V</kbd></li><li>حذف: <kbd>Delete</kbd></li><li>تغییر نام: راست‌کلیک ← Rename، نام جدید، <kbd>Enter</kbd></li><li>پوشه جدید: راست‌کلیک ← New ← Folder</li></ul>`,
+q:[['برای انتخاب فایل‌های پراکنده کدام کلید را نگه می‌داریم؟',['Ctrl','Shift','Alt'],0],['جابه‌جایی فایل با کدام کلیدها انجام می‌شود؟',['Ctrl+X و Ctrl+V','Ctrl+C و Ctrl+Z','Delete'],0]]});
+
+const CP=[['Action Center','پیام‌های ویندوز و راه حل مشکلات'],['Administrative Tools','تنظیمات پیشرفته مدیریت رایانه'],['AutoPlay','پخش خودکار CD و DVD'],['Backup and Restore','پشتیبان‌گیری و بازیابی فایل‌ها'],['BitLocker','رمزگذاری درایو دیسک سخت'],['Color Management','رنگ نمایشگر و چاپگر'],['Credential Manager','گذرواژه‌ها و گواهی‌ها'],['Date and Time','تنظیم تاریخ و ساعت'],['Default Programs','برنامه پیش‌فرض هر نوع فایل'],['Device Manager','شناسایی سخت‌افزار و به‌روزرسانی درایور'],['Devices and Printers','دستگاه‌های جانبی و چاپگر'],['Display','تنظیمات صفحه‌نمایش'],['Ease of Access','کار ساده‌تر با ویندوز'],['File History','تاریخچه فایل‌ها'],['Folder Options','نمایش فایل‌ها و پوشه‌ها'],['Fonts','فونت‌ها'],['Internet Options','تنظیمات اینترنت'],['Keyboard','تنظیمات صفحه‌کلید'],['Mouse','تنظیمات ماوس'],['Network and Sharing Center','شبکه و اتصال'],['Parental Control','کنترل خانواده'],['Personalization','شخصی‌سازی ویندوز'],['Power Options','کنترل مصرف انرژی'],['Programs and Features','نصب و حذف برنامه‌ها'],['Recovery','بازیابی سیستم'],['Region and Language','زبان و منطقه'],['Sound','صدا'],['System','اطلاعات رایانه'],['Troubleshooting','عیب‌یابی'],['User Account','حساب‌های کاربری'],['Windows Defender','محافظت از ویندوز'],['Windows Firewall','دیوار آتش'],['Windows Update','به‌روزرسانی']];
+L.push({t:'Control Panel',h:`
+<p>Control Panel مجموعه‌ای از تنظیمات سیستم است. برای باز کردن آن <kbd>Win</kbd>+<kbd>R</kbd> را بزنید، <code dir="ltr">control</code> را بنویسید و OK کنید؛ یا در Start کلمه control را جستجو کنید.</p>
+<p>در View by می‌توانید نمایش را بین Category، Large icons و Small icons عوض کنید. بخش‌ها را در زیر جستجو کنید:</p>
+<input type="search" id="cps" placeholder="جستجو، مثلاً mouse یا صدا" aria-label="جستجو در Control Panel"><div class="cp" id="cpl"></div>`,
+q:[['کدام دستور Control Panel را در Run باز می‌کند؟',['control','panel','cp'],0],['نصب و حذف برنامه‌ها در کدام بخش است؟',['Programs and Features','Fonts','Sound'],0]]});
+
+L.push({t:'Task Manager و نصب برنامه',h:`
+<p>Task Manager برنامه‌ها و فرایندهای در حال اجرا و مصرف CPU، حافظه و شبکه را نشان می‌دهد و برنامه‌ای که پاسخ نمی‌دهد را متوقف می‌کند.</p>
+<p>باز کردن: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>، یا <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd> و Task Manager، یا راست‌کلیک روی نوار فعالیت.</p>
+<div class="box"><b>شبیه‌ساز: یک برنامه قفل‌شده را ببندید</b>
+<table id="tm"></table><p><button class="b" id="et">End task</button> <button class="g" id="tr">بازنشانی</button></p><div class="res" id="tr2"></div></div>
+<h3>نصب و حذف برنامه</h3>
+<p>برنامه‌های «تایلی» را از Store نصب می‌کنید: Start ← Store ← برنامه ← Install. برنامه‌های دسکتاپ با اجرای فایل Setup.exe و دنبال کردن مراحل نصب می‌شوند. برای حذف، در Control Panel بخش Programs and Features را باز کنید، برنامه را انتخاب و Uninstall بزنید.</p>`,
+q:[['کدام کلیدها مستقیم Task Manager را باز می‌کنند؟',['Ctrl+Shift+Esc','Alt+F4','Win+L'],0],['برنامه‌ای که پاسخ نمی‌دهد با کدام دکمه بسته می‌شود؟',['End task','Refresh','Rename'],0]]});
+
+/* state */
+let cur=0,done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem('w10')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('w10',JSON.stringify([...done]))}catch(e){}};
+function nav(){const n=$('#nav');n.innerHTML='';L.forEach((l,i)=>{const b=document.createElement('button');b.textContent=fa(i+1)+'. '+l.t;if(done.has(i))b.className='done';if(i==cur)b.setAttribute('aria-current','true');b.onclick=()=>go(i);n.append(b)});$('#pb').style.width=done.size/L.length*100+'%'}
+function go(i){cur=i;const l=L[i],m=$('#main');
+m.innerHTML=`<h2>${l.t}</h2>${l.h}<h3>آزمون پایان درس</h3><div id="qz"></div><div class="res" id="qr"></div><div class="pg"><button class="g" id="pv" ${i?'':'disabled'}>درس قبل</button><button class="b" id="nx" ${i<L.length-1?'':'disabled'}>درس بعد</button></div>`;
+$('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);
+document.querySelectorAll('.steps li').forEach(li=>li.onclick=()=>li.classList.toggle('on'));
+quiz(l,i);[null,desk,null,keys,files,cp,tm][i]?.();nav();scrollTo(0,0)}
+function quiz(l,i){const box=$('#qz');let ok=0,ans=0;
+l.q.forEach(([q,o,c])=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b></b>';d.firstChild.textContent=q;
+const idx=o.map((_,k)=>k).sort(()=>Math.random()-.5);
+idx.forEach(k=>{const b=document.createElement('button');b.textContent=o[k];b.dir=/[A-Za-z+]/.test(o[k])&&!/[\u0600-\u06FF]/.test(o[k])?'ltr':'rtl';
+b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;ans++;if(k==c){b.classList.add('r');ok++}else{b.classList.add('w');[...d.querySelectorAll('button')].find(x=>x.textContent==o[c]).classList.add('r')}
+if(ans==l.q.length){const p=ok==ans;$('#qr').className='res '+(p?'ok':'no');$('#qr').textContent=p?'عالی! درس کامل شد.':`${fa(ok)} از ${fa(ans)} درست. درس را دوباره مرور کنید.`;if(p){done.add(i);save();nav()}}};d.append(b)});box.append(d)})}
+
+/* lesson 3 */
+function desk(){const P=[[1,'پوشه‌ها و فایل‌ها','هر پوشه یا فایل را می‌توانید روی دسکتاپ بگذارید تا سریع‌تر به آن دسترسی داشته باشید.',[16,[90,8]]],[2,'Recycle Bin','فایلی که حذف می‌کنید به اینجا می‌رود؛ می‌توانید آن را بازیابی کنید.',[16,[8,8]]],[3,'Wallpaper','تصویر گرافیکی پس‌زمینه دسکتاپ.',[40,[2,40]]],[4,'پنجره','یک فایل یا پوشه را باز کنید تا در پنجره نمایش داده شود.',[60,[50,45]]],[5,'دکمه Start','صفحه Start و برنامه‌ها را باز می‌کند (برای رفتن به Start).',[218,[2,3]]],[6,'نوار فعالیت','نوار پایین؛ برنامه‌های باز و سنجاق‌شده را نشان می‌دهد.',[225,[45,3]]],[7,'ناحیه Notification','آیکن‌های سامانه‌ای، ساعت و تاریخ.',[225,[92,3]]]];
+P.forEach(([n,t,d,[y,[x]]])=>{const b=document.createElement('button');b.className='hs';b.textContent=fa(n);b.style.top=y+'px';b.style.left=x+'%';b.setAttribute('aria-label',t);
+b.onclick=()=>{document.querySelectorAll('.hs').forEach(h=>h.classList.remove('on'));b.classList.add('on');$('#di').innerHTML=`<b>${fa(n)}. ${t}</b><br>${d}`};$('#desk').append(b)})}
+
+/* lesson 5 */
+function keys(){const T=[['باز کردن File Explorer','win+e'],['جابه‌جایی بین پنجره‌ها','alt+tab'],['باز کردن Task Manager','ctrl+shift+escape'],['کپی','ctrl+c'],['چسباندن','ctrl+v'],['برش (Cut)','ctrl+x'],['انتخاب همه','ctrl+a'],['باز کردن کادر Run','win+r']];let t=0;
+const show=()=>{$('#kc').textContent=T[t][0];$('#kr').textContent='';$('#kr').className='res'};
+const ans=()=>T[t][1].split('+').map(k=>`<kbd>${{win:'Win',escape:'Esc',tab:'Tab'}[k]||k.toUpperCase()}</kbd>`).join('+');
+const h=e=>{if(!$('#kc'))return removeEventListener('keydown',h);const p=[];if(e.ctrlKey)p.push('ctrl');if(e.altKey)p.push('alt');if(e.shiftKey)p.push('shift');if(e.metaKey)p.push('win');
+const k=e.key.toLowerCase();if(['control','alt','shift','meta'].includes(k))return;p.push(k);
+if(!(e.ctrlKey||e.altKey||e.metaKey))return;e.preventDefault();const r=$('#kr');
+if(p.join('+')==T[t][1]){r.className='res ok';r.textContent='درست!'}else{r.className='res no';r.textContent='نادرست؛ دوباره امتحان کنید.'}};
+removeEventListener('keydown',window._kh||h);window._kh=h;addEventListener('keydown',h);
+$('#ks').onclick=()=>{$('#kr').className='res';$('#kr').innerHTML=ans()};$('#kn').onclick=()=>{t=(t+1)%T.length;show()};show()}
+
+/* lesson 6 */
+function files(){const N=['report.docx','photo1.jpg','photo2.jpg','song.mp3','budget.xlsx','notes.txt'];let sel=new Set(),a=0;const box=$('#fl');
+const draw=()=>{box.innerHTML='';N.forEach((n,i)=>{const d=document.createElement('div');d.className='f'+(sel.has(i)?' sel':'');d.textContent=n;d.tabIndex=0;
+d.onclick=e=>{if(e.shiftKey){const[x,y]=[Math.min(a,i),Math.max(a,i)];sel=new Set();for(let k=x;k<=y;k++)sel.add(k)}else if(e.ctrlKey||e.metaKey){sel.has(i)?sel.delete(i):sel.add(i);a=i}else{sel=new Set([i]);a=i}draw()};box.append(d)});$('#fs').textContent=`${fa(sel.size)} مورد انتخاب شده`};
+$('#sa').onclick=()=>{sel=new Set(N.keys());draw()};$('#sn').onclick=()=>{sel=new Set();draw()};$('#si').onclick=()=>{sel=new Set([...N.keys()].filter(k=>!sel.has(k)));draw()};draw()}
+
+/* lesson 7 */
+function cp(){const r=()=>{const v=$('#cps').value.trim().toLowerCase();$('#cpl').innerHTML=CP.filter(([a,b])=>(a+b).toLowerCase().includes(v)).map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')||'<p>موردی پیدا نشد.</p>'};$('#cps').oninput=r;r()}
+
+/* lesson 8 */
+function tm(){const base=[['Adobe Photoshop',0,'157 MB',1],['Google Chrome',12,'319 MB',0],['Microsoft Word',3,'126 MB',0],['PC settings',0,'12 MB',0]];let rows,s=-1;
+const draw=()=>{$('#tm').innerHTML='<tr><th>Name</th><th>CPU</th><th>Memory</th><th>Status</th></tr>'+rows.map((r,i)=>`<tr data-n="${i}" class="${i==s?'sel':''}"><td>${r[0]}</td><td>${r[1]}%</td><td>${r[2]}</td><td>${r[3]?'Not responding':''}</td></tr>`).join('');
+document.querySelectorAll('tr[data-n]').forEach(t=>t.onclick=()=>{s=+t.dataset.n;draw()})};
+const reset=()=>{rows=base.map(r=>[...r]);s=-1;draw();$('#tr2').textContent=''};
+$('#et').onclick=()=>{const o=$('#tr2');if(s<0){o.className='res no';o.textContent='ابتدا یک برنامه را انتخاب کنید.';return}
+const r=rows[s];rows.splice(s,1);s=-1;draw();o.className='res '+(r[3]?'ok':'no');o.textContent=r[3]?'برنامه قفل‌شده بسته شد.':'برنامه سالم بود؛ فقط برنامه‌ای که پاسخ نمی‌دهد را ببندید.'};
+$('#tr').onclick=reset;reset()}
+
+go(0);
+</script>
+</body>
+</html>
