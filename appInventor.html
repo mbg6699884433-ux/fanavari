@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>آموزش App Inventor — بساز و ببین</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1d2330;--mu:#5d667a;--ac:#e8741f;--bd:#dde1ea;--ok:#1f9d55;--er:#d32f2f;--hl:rgba(232,116,31,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1d212c;--tx:#e8ebf2;--mu:#9aa3b8;--bd:#333a4b}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1d212c;--tx:#e8ebf2;--mu:#9aa3b8;--bd:#333a4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 Tahoma,"Vazirmatn",sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1040px;margin:auto;padding:10px;padding-bottom:80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:19px;margin:6px 0}h2{font-size:17px;margin:4px 0}h3{font-size:15px;margin:2px 0}
+button,select,input{font:inherit}
+button{cursor:pointer;color:var(--tx)}
+.btn,.tabs button,.nav button,.bar button,.chip{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 12px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;font-weight:bold}
+.on{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 8px}
+.dots i{width:26px;height:26px;border-radius:50%;background:var(--bd);font:12px/26px sans-serif;text-align:center;font-style:normal;cursor:pointer;position:relative}
+.dots i.on{background:var(--ac);color:#fff}.dots i.dn::after{content:"✓";position:absolute;top:-6px;left:-3px;font-size:11px;color:var(--ok);font-weight:bold}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.tip{background:var(--hl);border-right:4px solid var(--ac);padding:6px 10px;border-radius:8px;margin:8px 0;font-size:14px}
+.lab{background:rgba(31,157,85,.12);border-right:4px solid var(--ok);padding:6px 10px;border-radius:8px;margin:8px 0;font-size:14px}
+.ref{color:var(--ac);border-bottom:1px dashed var(--ac);cursor:pointer;font-weight:bold}
+code,.ltr{direction:ltr;unicode-bidi:isolate;font-family:monospace;font-size:.92em}
+.tasks{list-style:none;padding:0;margin:10px 0}
+.tasks li{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-radius:8px;font-size:14.5px;background:rgba(127,127,127,.07);margin:4px 0}
+.tasks li b.ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--mu);text-align:center;line-height:18px;font-size:14px;color:#fff}
+.tasks li.ok{background:rgba(31,157,85,.14)}.tasks li.ok b.ck{background:var(--ok);border-color:var(--ok)}
+.win{background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:bold}
+.act{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.act button{font-size:14px}
+.solve{background:#6a4cc4;color:#fff;border-color:#6a4cc4}
+.hide{display:none!important}
+/* workbench */
+.wk{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+@media(min-width:900px){.wk{grid-template-columns:372px minmax(0,1fr)}}.wk>*{min-width:0}
+#pcol{position:sticky;top:0;z-index:20;background:var(--bg);padding:4px 0 6px;border-bottom:1px solid var(--bd)}
+@media(min-width:900px){#pcol{border:0;top:8px}}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:5px}
+.bar .run{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:bold}
+.bar .run.stop{background:var(--er);border-color:var(--er)}
+.bar small{color:var(--mu);font-size:12px}
+#pz{display:flex;justify-content:center;overflow:hidden}
+.phone{width:332px;border:6px solid #333;border-radius:22px;background:#fff;color:#000;overflow:hidden;direction:ltr;font-family:Roboto,Arial,sans-serif;line-height:1.35}
+.ttl{background:#3f51b5;color:#fff;padding:6px 10px;font-size:15px;cursor:pointer}
+#scr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;min-height:200px;gap:3px 0;padding-bottom:4px}
+#scr>*{max-width:100%}
+#scr canvas{display:block;width:320px;flex:none;touch-action:none}
+#scr .pl{padding:2px 6px;white-space:pre-wrap}
+#scr button.pb{margin:2px 6px;padding:7px 14px;border:0;border-radius:4px;box-shadow:0 1px 2px #0004}
+#scr input.pt{margin:2px 6px;padding:5px;border:0;border-bottom:2px solid #888;min-width:140px}
+.sel{outline:2px dashed #e8741f;outline-offset:1px}
+.dim{opacity:.35}
+.nv{font-size:11px;color:#555;padding:3px 8px;border-top:1px solid #ddd;background:#f6f6f6}
+.nv span{display:inline-block;border:1px solid #bbb;border-radius:6px;padding:0 5px;margin:2px;background:#fff;cursor:pointer}
+.nv span.sel{outline:2px dashed #e8741f}
+.err{background:#fdecea;color:#b71c1c;border:1px solid #e57373;border-radius:8px;padding:5px 8px;font-size:13px;margin-top:5px}
+.watch{font:12px monospace;direction:ltr;text-align:left;color:var(--mu);margin-top:4px;word-break:break-all}
+/* editor */
+.mt{display:flex;gap:6px;margin-bottom:8px}.mt button{flex:1;font-weight:bold}
+.pn{border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:8px;background:var(--card);transition:box-shadow .3s}
+.pn h3{display:flex;align-items:center;gap:6px}
+.pn h3 em{background:var(--ac);color:#fff;border-radius:50%;width:20px;height:20px;font:12px/20px sans-serif;text-align:center;font-style:normal}
+.flash{animation:fl 1.4s}
+@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--ac)}100%{box-shadow:0 0 0 0 transparent}}
+.pal{display:flex;gap:5px;flex-wrap:wrap;margin:3px 0 6px}
+.chip{font-size:13px;padding:3px 9px;direction:ltr}
+.chip:active{transform:scale(.95)}
+.grp{font-size:12px;color:var(--mu);margin-top:4px}
+.tr{display:flex;align-items:center;gap:6px;padding:3px 6px;border-radius:8px;cursor:pointer;direction:ltr;font-size:14px}
+.tr:hover{background:var(--hl)}.tr.s{background:var(--ac);color:#fff}
+.tr small{opacity:.7;margin-left:auto}
+.pr{display:grid;grid-template-columns:120px 1fr;gap:4px 8px;align-items:center;direction:ltr;font-size:14px;margin-top:6px}
+.pr label{color:var(--mu);text-align:right}
+input,select{padding:4px 6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%;min-width:0}
+.pr input[type=text],.pr input[type=number],.pr select{width:100%}
+.rn{display:flex;gap:5px;flex-wrap:wrap;direction:ltr;margin:4px 0}
+.rn input{flex:1;min-width:90px}
+.dn{color:var(--er)}
+/* blocks */
+#ws{direction:ltr;text-align:left;font:13px/1.3 Arial,sans-serif;min-height:180px;overflow-x:auto;padding-bottom:6px}
+.evb,.glb{border-radius:10px;margin:8px 0;color:#fff;width:fit-content;max-width:100%;padding:5px 7px}
+.evb{background:#c79a1c}.glb{background:#d4691c}
+.evb>.hdr,.glb{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.bd{margin:4px 0 2px 14px;display:flex;flex-direction:column;gap:3px}
+.sb{border-radius:8px;padding:4px 6px;color:#fff;display:flex;gap:5px;align-items:center;flex-wrap:wrap;width:fit-content;max-width:100%}
+.sb.set{background:#2f8f6a}.sb.if{background:#b9961a;display:block}.sb.call{background:#7a4cc4}.sb.sg{background:#d4691c}
+.sb .if-h{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.ex{display:inline-flex;gap:4px;align-items:center;border-radius:7px;padding:2px 5px;color:#fff;flex-wrap:wrap;vertical-align:middle}
+.ex.ma{background:#3566c4;margin:0}.ex.tx{background:#b32d5e}.ex.lg{background:#3f9142}.ex.cm{background:#2f8f6a}.ex.vr{background:#d4691c}.ex.cl{background:#6d6d6d}
+.ex input{min-width:3ch;border:0;border-radius:5px;padding:1px 3px;background:#fff;color:#000;font:13px Arial}
+.ex.tx input{background:#ffe3ee;min-width:3ch}
+.ex select,.sb select,.evb select,.glb select{border:0;border-radius:5px;padding:1px 2px;font:13px Arial;background:#fff;color:#000}
+.hd{border:0;background:rgba(0,0,0,.25);color:#fff;border-radius:5px;padding:0 4px;font-size:11px;cursor:pointer;line-height:16px}
+.sock{border:2px dashed #888;background:#fff8;border-radius:6px;padding:0 8px;color:#333;font-weight:bold;cursor:pointer}
+.mini{border:0;background:rgba(255,255,255,.28);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;cursor:pointer;line-height:18px}
+.add{border:1px dashed #888;background:transparent;color:var(--tx);border-radius:8px;padding:2px 10px;font-size:12px;width:fit-content;cursor:pointer}
+.glb input.nm,.evb input.nm{border:0;border-radius:5px;padding:1px 4px;width:12ch;background:#fff;color:#000}
+.kw{font-weight:bold}
+/* sheet */
+.ov{position:fixed;inset:0;background:#0007;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);color:var(--tx);width:100%;max-width:520px;max-height:75vh;overflow:auto;border-radius:16px 16px 0 0;padding:10px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.sh-h button{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:2px 10px}
+.sh-l{display:flex;flex-direction:column;gap:5px}
+.sh-i{text-align:start;unicode-bidi:plaintext;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:8px 12px}
+/* widgets */
+.fk{direction:ltr;border:1px solid var(--bd);border-radius:12px;padding:10px;background:#fff;color:#222;max-width:420px;margin:8px auto;font-family:Arial,sans-serif;line-height:1.5}
+.fk .gb{background:#e8741f;color:#fff;border:0;border-radius:8px;padding:8px 14px;margin:4px 2px}
+.fk .gb.g{background:#ddd;color:#222}
+.fk input[type=text]{border:1px solid #aaa;background:#fff;color:#000;width:100%}
+.prog{height:12px;border-radius:6px;background:#ddd;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .15s}
+.qz .q{margin:8px 0}.qz label{display:block;padding:4px 8px;border:1px solid var(--bd);border-radius:8px;margin:3px 0;cursor:pointer}
+.qz label.ok{background:rgba(31,157,85,.2);border-color:var(--ok)}.qz label.no{background:rgba(211,47,47,.15);border-color:var(--er)}
+.toast{position:fixed;bottom:14px;right:50%;transform:translateX(50%);background:#222;color:#fff;border-radius:10px;padding:8px 14px;z-index:200;font-size:14px;max-width:90%}
+ol,ul{padding-inline-start:22px;margin:6px 0}
+.tbar{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--ac);border-radius:10px;padding:4px 8px;margin-bottom:5px;font-size:13px;line-height:1.5}
+.tbar #ttxt{flex:1;min-width:0}.tbar #tcnt{background:var(--ac);color:#fff;border-radius:8px;padding:0 7px;font-weight:bold;white-space:nowrap}
+.tbar.done{border-color:var(--ok)}.tbar.done #tcnt{background:var(--ok)}.tbar button{padding:2px 8px;font-size:13px}
+#qpal{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start!important;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+#qpal .chip{flex:none;font-size:14px;padding:5px 11px}
+@media(max-width:899px){#pn-palette{display:none}.bar button{padding:5px 9px;font-size:14px}#rs{display:none}.watch{display:none}}
+
+/* --- mobile improvements --- */
+.help{background:var(--hl);border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px;line-height:1.8}
+.help b{color:var(--ac)}.help button{float:left;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:2px 10px}
+@media(max-width:899px){
+ button,.btn,.chip{min-height:40px}
+ .dots{gap:8px}.dots i{width:36px;height:36px;font-size:14px;line-height:36px}
+ .dots i.dn::after{top:-4px;left:-2px}
+ .mini,.hd{min-height:30px;min-width:30px;font-size:14px;line-height:1.2;padding:2px 8px}
+ .tr{padding:9px 8px;font-size:15px}
+ .add{padding:8px 14px;font-size:14px}
+ .sh-i{padding:12px}
+ .qz label{padding:10px}
+ select,input[type=text]{min-height:36px}
+ .phone{max-width:100%}
+ #pz.fold{display:none}
+}
+</style>
+</head>
+<body><div class="w">
+<header><h1>🐝 آموزش App Inventor — بساز و ببین</h1><button class="btn" id="theme" title="تم روشن/تیره">🌓</button></header>
+<div class="help" id="help"><button id="helpx">✕ بستن</button><b>راهنمای سریع:</b> این فایل را با <b>Chrome یا Firefox</b> باز کنید (نه از داخل تلگرام/ایتا/بله و نه پیش‌نمایش Files در iPhone). صفحه را <b>رو به جلو</b> بگیرید و برای دیدن کد و ویرایشگر، پایین بروید. اگر شبیه‌ساز جا گرفت، دکمهٔ «🔽 شبیه‌ساز» آن را جمع می‌کند.</div>
+<div class="tabs"><button id="t1" class="on">بخش ۱: محیط و کامپوننت‌ها</button><button id="t2">بخش ۲: بازی سکه (ماریو)</button></div>
+
+<div class="card" id="lesson">
+ <div class="dots" id="dots"></div>
+ <h2 id="ltitle"></h2>
+ <div id="lbody"></div>
+ <div id="wg"></div>
+ <ul class="tasks" id="tasks"></ul>
+ <div id="win" class="win hide"></div>
+ <div class="act" id="acts"></div>
+ <div id="hint" class="tip hide"></div>
+ <div class="nav"><button id="np" class="btn">◀ قبلی</button><button id="nn" class="btn">بعدی ▶</button></div>
+</div>
+
+<div class="wk" id="wk">
+ <div id="pcol">
+  <div id="tbar" class="tbar"><span id="tcnt"></span><span id="ttxt"></span><button class="btn" id="tnext">گام بعد ▶</button><button class="btn" id="tup" title="متن درس">📖</button></div>
+  <div class="bar">
+   <button id="run" class="run">▶ اجرا</button>
+   <button id="zm" class="btn" title="اندازه گوشی">🔍 اندازه</button><button id="fold" class="btn" title="جمع/باز کردن شبیه‌ساز">🔽 شبیه‌ساز</button>
+   <button id="rst" class="btn" title="شروع دوباره پروژه این بخش">🗑 پروژه جدید</button>
+   <small id="rs">حالت طراحی</small>
+  </div>
+  <div id="qpal" class="pal" style="justify-content:center"></div>
+  <div id="pz"><div class="phone" id="phone"><div class="ttl" id="ttl">Screen1</div><div id="scr"></div><div class="nv" id="nv"></div></div></div>
+  <div id="err" class="err hide"></div>
+  <div class="watch" id="watch"></div>
+ </div>
+ <div id="ecol">
+  <div class="mt"><button id="mD" class="btn on">🎨 Designer</button><button id="mB" class="btn">🧩 Blocks</button></div>
+  <div id="designer">
+   <div class="pn" id="pn-palette"><h3><em>1</em> Palette — اشیا (روی هرکدام بزنید تا به صفحه اضافه شود)</h3><div id="pal"></div></div>
+   <div class="pn" id="pn-comps"><h3><em>3</em> All Components — فهرست اشیای صفحه</h3><div id="tree"></div></div>
+   <div class="pn" id="pn-props"><h3><em>4</em> Properties — ویژگی‌های شیء انتخاب‌شده</h3><div id="props"></div></div>
+  </div>
+  <div id="blocks" class="hide">
+   <div class="pn" id="pn-blocks"><h3>🧩 Blocks — برنامه شما (هر تغییر همان لحظه روی گوشی اجرا می‌شود)</h3>
+    <div id="ws"></div>
+    <div class="act"><button class="btn" id="addb">＋ بلوک جدید (رویداد / متغیر)</button></div>
+   </div>
+  </div>
+ </div>
+</div>
+</div>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(n=='class')e.className=v;else if(n=='style')e.style.cssText=v;else if(n.startsWith('on'))e[n]=v;else if(['value','checked','disabled','selected'].includes(n))e[n]=v;else if(v!==false&&v!=null)e.setAttribute(n,v===true?'':v)}k.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(c))});return e}
+function toast(m){const t=el('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.remove(),2600)}
+/* ===== مدل اشیا ===== */
+const COLORS={White:'#ffffff',Black:'#000000',Red:'#e53935',Orange:'#fb8c00',Yellow:'#fdd835',Green:'#43a047',Cyan:'#00acc1',Blue:'#1e88e5',Magenta:'#d81b60',Pink:'#f48fb1','Light Gray':'#e0e0e0',Gray:'#9e9e9e','Dark Gray':'#424242',None:'transparent'};
+const PICS=['r1.png','r2.png','r3.png','r4.png'];
+const TY={
+ Screen:{p:{BackgroundColor:['c','#ffffff'],Title:['t','Screen1']}},
+ Label:{p:{Text:['t',null],TextColor:['c','#000000'],BackgroundColor:['c','transparent'],FontSize:['n',14],FontBold:['b',false],Visible:['b',true]}},
+ Button:{p:{Text:['t',null],TextColor:['c','#000000'],BackgroundColor:['c','#e0e0e0'],FontSize:['n',14],Enabled:['b',true],Visible:['b',true]}},
+ TextBox:{p:{Text:['t',''],Hint:['t','Hint for TextBox'],FontSize:['n',14],BackgroundColor:['c','#ffffff'],Visible:['b',true]}},
+ Canvas:{p:{BackgroundColor:['c','#ffffff'],Height:['n',400],Visible:['b',true]},extra:['Width']},
+ ImageSprite:{p:{Picture:['s','r1.png',PICS],X:['n',0],Y:['n',0],Width:['n',44],Height:['n',60],Speed:['n',0],Heading:['n',0],Interval:['n',20],Enabled:['b',true],Visible:['b',true]}},
+ Ball:{p:{PaintColor:['c','#000000'],Radius:['n',5],X:['n',0],Y:['n',0],Speed:['n',0],Heading:['n',0],Interval:['n',20],Enabled:['b',true],Visible:['b',true]}},
+ Clock:{p:{TimerInterval:['n',1000],TimerEnabled:['b',true]},nv:1},
+ Sound:{p:{Source:['s','',['','coin.mp3']],MinimumInterval:['n',500]},nv:1}
+};
+const GROUPS=[['User Interface',['Button','Label','TextBox']],['Drawing and Animation',['Canvas','ImageSprite','Ball']],['Sensors',['Clock']],['Media',['Sound']]];
+const EVS={Screen:[['Initialize',[]]],Button:[['Click',[]]],Clock:[['Timer',[]]],Canvas:[['Touched',['x','y','touchedAnySprite']]],Ball:[['CollidedWith',['other']]],ImageSprite:[['CollidedWith',['other']]]};
+const METH={Sound:['Play','Stop']};
+const SYM={'+':'+','-':'−','*':'×','/':'÷','mod':'mod'};
+const PROPS=t=>Object.keys(TY[t].p).concat(TY[t].extra||[]).concat(t=='Screen'?['Width','Height']:[]);
+function mk(type,name,parent,over){const p={};for(const[k,d]of Object.entries(TY[type].p))p[k]=d[1];if(p.Text===null)p.Text='Text for '+name;if(type=='TextBox')p.Hint='Hint for '+name;if(type=='Screen')p.Title=name;Object.assign(p,over||{});return{name,type,parent:parent===undefined?'Screen1':parent,p}}
+const newProject=()=>({comps:[mk('Screen','Screen1',null)],blocks:[]});
+/* ===== وضعیت کلی ===== */
+let PRJ={1:newProject(),2:newProject()},P=PRJ[1],part=1,sel='Screen1',R=null,FL={},cvs={},mode='d',zoomIdx=null;
+const C=n=>P.comps.find(c=>c.name==n);
+const ctype=n=>(C(n)||{}).type;
+/* ===== بلوک‌ها: سازنده‌ها ===== */
+const N=v=>({k:'num',v}),S_=v=>({k:'str',v}),BO=v=>({k:'bool',v}),GV=n=>({k:'gv',n}),PR=(c,p)=>({k:'prop',c,p}),AR=n=>({k:'arg',n}),CO=n=>({k:'comp',n}),
+OP=(o,a,b)=>({k:'op',o,x:[a,b]}),CM=(o,a,b)=>({k:'cmp',o,x:[a,b]}),LG=(o,a,b)=>({k:'logic',o,x:[a,b]}),NT=a=>({k:'not',x:[a]}),RN=(a,b)=>({k:'rnd',x:[a,b]}),JN=(...x)=>({k:'join',x}),MC=(r,g,b)=>({k:'color',x:[r,g,b]}),CL=v=>({k:'col',v}),
+SET=(c,p,e)=>({s:'set',c,p,e}),SG=(n,e)=>({s:'sg',n,e}),IF=(cond,then,els)=>({s:'if',cond,then,els:els||null}),CALL=(c,m)=>({s:'call',c,m}),
+EV=(c,ev,body)=>({t:'ev',c,ev,body}),GL=(n,e)=>({t:'gl',n,e});
+const argsOf=b=>{const d=(EVS[ctype(b.c)]||[]).find(x=>x[0]==b.ev);return d?d[1]:[]};
+/* پیمایش برنامه */
+function walkE(e,f){if(!e)return;f(e);(e.x||[]).forEach(y=>walkE(y,f))}
+function walkS(list,fs,fe){list.forEach(s=>{fs&&fs(s);if(fe){[s.e,s.cond].forEach(y=>walkE(y,fe))}if(s.s=='if'){walkS(s.then,fs,fe);if(s.els)walkS(s.els,fs,fe)}})}
+function walkAll(fs,fe){P.blocks.forEach(b=>{if(b.t=='gl'){fe&&walkE(b.e,fe)}else walkS(b.body,fs,fe)})}
+function hasStmt(h,pred){let r=false;if(h)walkS(h.body,s=>{if(pred(s))r=true});return r}
+const H=(c,e)=>P.blocks.find(b=>b.t=='ev'&&b.c==c&&b.ev==e);
+function renameComp(o,n){walkAll(s=>{if(s.c==o)s.c=n},e=>{if(e.c==o)e.c=n;if(e.k=='comp'&&e.n==o)e.n=n});P.blocks.forEach(b=>{if(b.c==o)b.c=n});C(o).name=n;P.comps.forEach(c=>{if(c.parent==o)c.parent=n});if(sel==o)sel=n}
+function delComp(n){const kids=P.comps.filter(c=>c.parent==n).map(c=>c.name);kids.forEach(delComp);P.comps=P.comps.filter(c=>c.name!=n);P.blocks=P.blocks.filter(b=>b.c!=n);
+ const clean=l=>{for(let i=l.length-1;i>=0;i--){const s=l[i];if(s.c==n)l.splice(i,1);else if(s.s=='if'){clean(s.then);if(s.els)clean(s.els)}}};P.blocks.forEach(b=>{if(b.body)clean(b.body)});
+ const cl=e=>{if(!e)return e;if(e.c==n||(e.k=='comp'&&e.n==n))return null;if(e.x)e.x=e.x.map(cl);return e};
+ P.blocks.forEach(b=>{if(b.t=='gl')b.e=cl(b.e);else walkS(b.body,s=>{if(s.e!==undefined)s.e=cl(s.e);if(s.cond!==undefined)s.cond=cl(s.cond)})});if(sel==n)sel='Screen1'}
+/* ===== مفسر ===== */
+class RErr extends Error{}
+const fmt=v=>v==null?'':typeof v=='number'?String(+v.toFixed(4)):String(v);
+function toNum(v){if(typeof v=='number')return v;if(typeof v=='string'&&v.trim()!==''&&!isNaN(+v))return +v;throw new RErr('«'+fmt(v)+'» عدد نیست؛ نمی‌توان با آن محاسبه کرد')}
+function gp(c,p){const q=R.c[c];if(!q)throw new RErr('شیء '+c+' وجود ندارد');if(p=='Width'&&(ctype(c)=='Canvas'||c=='Screen1'))return 320;if(c=='Screen1'&&p=='Height')return 568;if(!(p in q))throw new RErr(c+'.'+p+' وجود ندارد');return q[p]}
+function sp(c,p,v){const cm=C(c);if(!cm||!R.c[c])throw new RErr('شیء '+c+' وجود ندارد');const d=TY[cm.type].p[p];if(!d)throw new RErr('ویژگی '+p+' برای '+c+' قابل تنظیم نیست');const k=d[0];
+ if(k=='n')v=toNum(v);else if(k=='t')v=fmt(v);else if(k=='b')v=!!v;else v=String(v);R.c[c][p]=v;FL['set:'+c+'.'+p]=1;if(cm.type=='Label'&&p=='Text')FL['lt:'+v]=1;
+ const mv=parseFloat(v);if(!isNaN(mv)){const key='maxnum:'+c+'.'+p;FL[key]=Math.max(FL[key]==null?-1e9:FL[key],mv)}
+ if(['Label','Button','TextBox','Screen'].includes(cm.type)||(cm.type=='Canvas'&&p=='Height'))R.ui=true}
+function ev(e,env){if(!e)throw new RErr('یک سوکت خالی در بلوک‌ها دارید (بلوک ناقص)');
+ const X=i=>ev(e.x[i],env);
+ switch(e.k){
+ case'num':return +e.v;case'str':return e.v;case'bool':return !!e.v;case'col':return e.v;case'comp':return e.n;
+ case'gv':if(!(e.n in R.g))throw new RErr('متغیر '+e.n+' تعریف نشده');return R.g[e.n];
+ case'prop':return gp(e.c,e.p);
+ case'arg':if(!(e.n in env))throw new RErr(e.n+' در این رویداد وجود ندارد');return env[e.n];
+ case'op':{const a=toNum(X(0)),b=toNum(X(1));switch(e.o){case'+':return a+b;case'-':return a-b;case'*':return a*b;case'/':if(b==0)throw new RErr('تقسیم بر صفر');return a/b;case'mod':if(b==0)throw new RErr('mod بر صفر');return((a%b)+b)%b}}
+ case'cmp':{const a=X(0),b=X(1);if(e.o=='='||e.o=='≠'){const na=typeof a=='number'||(a!==''&&!isNaN(+a)&&typeof a!='boolean'),nb=typeof b=='number'||(b!==''&&!isNaN(+b)&&typeof b!='boolean');const eq=(na&&nb)?(+a==+b):(fmt(a)==fmt(b));return e.o=='='?eq:!eq}
+  const x=toNum(a),y=toNum(b);return e.o=='<'?x<y:e.o=='≤'?x<=y:e.o=='>'?x>y:x>=y}
+ case'logic':{const a=X(0);if(typeof a!='boolean')throw new RErr('and/or فقط با true/false کار می‌کند');if(e.o=='and')return a?!!X(1):false;return a?true:!!X(1)}
+ case'not':{const a=X(0);if(typeof a!='boolean')throw new RErr('not فقط با true/false کار می‌کند');return !a}
+ case'rnd':{let a=Math.round(toNum(X(0))),b=Math.round(toNum(X(1)));if(a>b)[a,b]=[b,a];return Math.floor(Math.random()*(b-a+1))+a}
+ case'join':return e.x.map((_,i)=>fmt(X(i))).join('');
+ case'color':{const h=i=>Math.max(0,Math.min(255,Math.round(toNum(X(i))))).toString(16).padStart(2,'0');return'#'+h(0)+h(1)+h(2)}
+ }throw new RErr('بلوک ناشناخته')}
+function exec(list,env){for(const s of list){
+ if(s.s=='set')sp(s.c,s.p,ev(s.e,env));
+ else if(s.s=='sg'){if(!(s.n in R.g))throw new RErr('متغیر '+s.n+' تعریف نشده');R.g[s.n]=ev(s.e,env)}
+ else if(s.s=='if'){const c=ev(s.cond,env);if(typeof c!='boolean')throw new RErr('شرط if باید true/false باشد');if(c)exec(s.then,env);else if(s.els)exec(s.els,env)}
+ else if(s.s=='call'){if(!R.c[s.c])throw new RErr('شیء '+s.c+' وجود ندارد');if(s.m=='Play'){FL['call:'+s.c+'.Play']=1;beep()}}}}
+function fire(c,evn,env){const h=H(c,evn);if(!h||!R)return;FL['ev:'+c+'.'+evn]=1;if(evn=='Click')FL.click=1;try{exec(h.body,env||{})}catch(e){if(e instanceof RErr){showErr('خطا در '+c+'.'+evn+': '+e.message)}else throw e}}
+let AC=null;function beep(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.connect(g);g.connect(AC.destination);o.frequency.setValueAtTime(880,AC.currentTime);o.frequency.setValueAtTime(1320,AC.currentTime+.07);g.gain.value=.08;o.start();o.stop(AC.currentTime+.16)}catch(e){}}
+let errT=null;function showErr(m){const e=$('#err');e.textContent='⚠ '+m;e.classList.remove('hide');clearTimeout(errT);errT=setTimeout(()=>e.classList.add('hide'),6000)}
+/* ===== اجرا ===== */
+function startRun(){stopRun(true);R={g:{},c:{},ui:true,acc:{},col:new Set(),last:performance.now(),raf:0,hold:null};P.comps.forEach(c=>{R.c[c.name]=Object.assign({},c.p)});$('#err').classList.add('hide');
+ P.blocks.filter(b=>b.t=='gl').forEach(b=>{try{R.g[b.n]=ev(b.e,{})}catch(e){if(e instanceof RErr)showErr('متغیر '+b.n+': '+e.message);else throw e}});
+ fire('Screen1','Initialize',{});FL.ran=1;
+ R.raf=requestAnimationFrame(loop);setRunUI();renderPhone();chkSoon()}
+function stopRun(silent){if(R){cancelAnimationFrame(R.raf);clearInterval(R.hold)}R=null;if(!silent){setRunUI();renderPhone();$('#watch').textContent=''}}
+function setRunUI(){const b=$('#run');b.textContent=R?'⏹ توقف':'▶ اجرا';b.classList.toggle('stop',!!R);$('#rs').textContent=R?'در حال اجرا (مثل Companion — تغییرات فوراً اعمال می‌شود)':'حالت طراحی (روی اشیا بزنید تا انتخاب شوند)'}
+function loop(ts){if(!R)return;const dt=Math.min(100,ts-R.last);R.last=ts;
+ P.comps.forEach(c=>{const q=R.c[c.name];if(!q)return;if(c.type=='Clock'&&q.TimerEnabled){const k=c.name+':t';R.acc[k]=(R.acc[k]||0)+dt;const iv=Math.max(10,q.TimerInterval);let n=0;while(R&&R.acc[k]>=iv&&n++<5){R.acc[k]-=iv;fire(c.name,'Timer',{})}}
+  if((c.type=='Ball'||c.type=='ImageSprite')&&q.Enabled&&q.Speed){const k=c.name+':m';R.acc[k]=(R.acc[k]||0)+dt;const iv=Math.max(10,q.Interval);let n=0;while(R.acc[k]>=iv&&n++<5){R.acc[k]-=iv;const w=c.type=='Ball'?q.Radius*2:q.Width,h=c.type=='Ball'?q.Radius*2:q.Height,cv=R.c[c.parent],ca=C(c.parent);const rad=q.Heading*Math.PI/180;
+    q.X=Math.max(0,Math.min(320-w,q.X+Math.cos(rad)*q.Speed));q.Y=Math.max(0,Math.min((cv?cv.Height:400)-h,q.Y-Math.sin(rad)*q.Speed))}}});
+ if(!R)return;
+ const sps=P.comps.filter(c=>(c.type=='Ball'||c.type=='ImageSprite')&&R.c[c.name]&&R.c[c.name].Enabled&&R.c[c.name].Visible);
+ const box=c=>{const q=R.c[c.name],w=c.type=='Ball'?q.Radius*2:q.Width,h=c.type=='Ball'?q.Radius*2:q.Height;return[q.X,q.Y,q.X+w,q.Y+h]};
+ for(let i=0;i<sps.length;i++)for(let j=i+1;j<sps.length;j++){if(!R)return;const a=sps[i],b=sps[j];if(a.parent!=b.parent)continue;const A=box(a),B=box(b),hit=A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3],k=a.name+'|'+b.name;
+  if(hit&&!R.col.has(k)){R.col.add(k);fire(a.name,'CollidedWith',{other:b.name});if(R)fire(b.name,'CollidedWith',{other:a.name})}else if(!hit)R.col.delete(k)}
+ if(!R)return;
+ if(R.ui){R.ui=false;renderPhone()}else drawAll();
+ const gs=Object.entries(R.g).map(([k,v])=>k+' = '+fmt(v));$('#watch').textContent=gs.length?'متغیرها: '+gs.join('   |   '):'';
+ R.raf=requestAnimationFrame(loop)}
+let rsT=null;function restartSoon(){clearTimeout(rsT);rsT=setTimeout(()=>{if(R)startRun()},180)}
+/* ===== تغییر پروژه ===== */
+let ckT=null;function chkSoon(){clearTimeout(ckT);ckT=setTimeout(()=>window.updTasks&&updTasks(),150)}
+function persist(){try{localStorage.setItem('ai2tut_v2',JSON.stringify({p1:PRJ[1],p2:PRJ[2],s:LS}))}catch(e){if(!window.stW){window.stW=1;setTimeout(()=>toast('⚠ ذخیره‌سازی در این مرورگر کار نمی‌کند؛ با بستن صفحه پیشرفت از بین می‌رود. فایل را با Chrome باز کنید.'),300)}}}
+function touch(){persist();if(R)restartSoon();else renderPhone();chkSoon()}
+/* ===== رسم ===== */
+const vp=c=>R&&R.c[c.name]?R.c[c.name]:c.p;
+function drawSprite(g,z){const f=(parseInt((z.Picture||'r1.png')[1])||1)-1,o=[0,7,0,-7][f];g.save();g.translate(z.X,z.Y);g.scale(z.Width/44,z.Height/60);
+ g.fillStyle='#d32f2f';g.fillRect(9,2,26,10);g.fillRect(6,10,32,4);g.fillStyle='#ffcc99';g.fillRect(10,14,24,15);g.fillStyle='#000';g.fillRect(25,18,3,4);g.fillStyle='#4e342e';g.fillRect(16,25,16,3);
+ g.fillStyle='#1565c0';g.fillRect(10,29,24,18);g.fillStyle='#d32f2f';g.fillRect(4,30,6,12);g.fillRect(34,30,6,12);g.fillStyle='#fdd835';g.fillRect(14,33,4,4);g.fillRect(26,33,4,4);
+ g.fillStyle='#4e342e';g.fillRect(8+o,47,13,13);g.fillRect(23-o,47,13,13);g.restore()}
+function drawCanvas(c){const cv=cvs[c.name];if(!cv)return;const g=cv.getContext('2d'),q=vp(c);g.clearRect(0,0,320,q.Height);g.fillStyle=q.BackgroundColor=='transparent'?'#fff':q.BackgroundColor;g.fillRect(0,0,320,q.Height);
+ P.comps.filter(x=>x.parent==c.name).forEach(s=>{const z=vp(s);if(!z.Visible&&R)return;g.globalAlpha=z.Visible?1:.3;let bx;
+  if(s.type=='Ball'){g.fillStyle=z.PaintColor;g.beginPath();g.arc(z.X+z.Radius,z.Y+z.Radius,z.Radius,0,7);g.fill();bx=[z.X,z.Y,z.Radius*2,z.Radius*2]}else{drawSprite(g,z);bx=[z.X,z.Y,z.Width,z.Height]}
+  g.globalAlpha=1;if(!R&&s.name==sel){g.strokeStyle='#e8741f';g.lineWidth=2;g.setLineDash([5,3]);g.strokeRect(bx[0]-1,bx[1]-1,bx[2]+2,bx[3]+2);g.setLineDash([])}})}
+const drawAll=()=>P.comps.filter(c=>c.type=='Canvas').forEach(drawCanvas);
+function renderPhone(){const scr=$('#scr');scr.innerHTML='';cvs={};const s=C('Screen1');if(!s)return;const sq=vp(s);$('#phone').style.background=sq.BackgroundColor;$('#ttl').textContent=sq.Title;
+ $('#ttl').onclick=()=>{if(!R)selectComp('Screen1')};$('#ttl').classList.toggle('sel',!R&&sel=='Screen1');
+ if(!P.comps.some(c=>c.parent=='Screen1'&&!TY[c.type].nv))scr.append(el('small',{style:'color:#888;padding:8px'},'Screen1 خالی است — از Palette شیء اضافه کنید'));
+ P.comps.filter(c=>c.parent=='Screen1'&&!TY[c.type].nv).forEach(c=>{const q=vp(c);if(!q.Visible&&R)return;let e;
+  if(c.type=='Label'){e=el('div',{class:'pl'},q.Text);e.style.color=q.TextColor;e.style.background=q.BackgroundColor;e.style.fontSize=q.FontSize+'px';e.style.fontWeight=q.FontBold?'bold':'normal'}
+  else if(c.type=='Button'){e=el('button',{class:'pb'},q.Text);e.style.background=q.BackgroundColor=='transparent'?'#e0e0e0':q.BackgroundColor;e.style.color=q.TextColor;e.style.fontSize=q.FontSize+'px';e.disabled=R&&!q.Enabled;if(R)e.onclick=()=>fire(c.name,'Click',{})}
+  else if(c.type=='TextBox'){e=el('input',{class:'pt',type:'text',value:q.Text,placeholder:q.Hint});e.style.fontSize=q.FontSize+'px';e.style.background=q.BackgroundColor;e.style.color='#000';if(R)e.oninput=()=>{R.c[c.name].Text=e.value};else e.readOnly=true}
+  else if(c.type=='Canvas'){e=el('canvas',{width:320,height:q.Height});cvs[c.name]=e;canvasEvents(e,c)}
+  if(!R){e.classList.toggle('sel',c.name==sel);if(!q.Visible)e.classList.add('dim');if(c.type!='Canvas')e.onclick=ev=>{ev.preventDefault();selectComp(c.name)}}
+  scr.append(e)});
+ const nv=$('#nv');nv.innerHTML='';const nvs=P.comps.filter(c=>TY[c.type].nv);nv.classList.toggle('hide',!nvs.length);if(nvs.length){nv.append('Non-visible components: ');nvs.forEach(c=>nv.append(el('span',{class:c.name==sel&&!R?'sel':'',onclick:()=>{if(!R)selectComp(c.name)}},c.name+' ('+c.type+')')))}
+ drawAll()}
+function canvasEvents(cv,c){const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*cv.height]};
+ let drag=null;
+ cv.onpointerdown=e=>{const[x,y]=pos(e);
+  if(R){const go=()=>{const[a,b]=pos(e);fire(c.name,'Touched',{x:Math.round(a),y:Math.round(b),touchedAnySprite:false})};go();clearInterval(R.hold);R.hold=setInterval(()=>{if(R)go()},110);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
+  const ss=P.comps.filter(s=>s.parent==c.name&&(s.type=='Ball'||s.type=='ImageSprite')).reverse();
+  for(const s of ss){const z=s.p,w=s.type=='Ball'?z.Radius*2:z.Width,h=s.type=='Ball'?z.Radius*2:z.Height;if(x>=z.X&&x<=z.X+w&&y>=z.Y&&y<=z.Y+h){selectComp(s.name);drag={s,dx:x-z.X,dy:y-z.Y};try{cv.setPointerCapture(e.pointerId)}catch(_){}return}}
+  selectComp(c.name)};
+ cv.onpointermove=e=>{if(!drag)return;const[x,y]=pos(e);drag.s.p.X=Math.round(x-drag.dx);drag.s.p.Y=Math.round(y-drag.dy);drawAll();$$('#props [data-pk=X]').forEach(i=>i.value=drag.s.p.X);$$('#props [data-pk=Y]').forEach(i=>i.value=drag.s.p.Y)};
+ const up=()=>{if(R)clearInterval(R.hold);if(drag){drag=null;touch()}};cv.onpointerup=up;cv.onpointercancel=up}
+/* ===== Designer ===== */
+function selectComp(n){sel=n;const c=C(n);if(c)FL['sel:'+c.type]=1;renderPhone();renderDesigner();chkSoon()}
+function addComp(type){let parent='Screen1';if(type=='ImageSprite'||type=='Ball'){const cc=C(sel)&&C(sel).type=='Canvas'?C(sel):P.comps.find(c=>c.type=='Canvas');if(!cc){toast('ImageSprite و Ball باید داخل Canvas باشند؛ اول یک Canvas اضافه کنید');return}parent=cc.name}
+ if(TY[type].nv==1&&P.comps.some(c=>c.type==type&&false))return;let i=1;while(C(type+i))i++;const c=mk(type,type+i,parent);if(type=='Canvas')c.p.Height=400;P.comps.push(c);sel=c.name;FL['add:'+type]=1;renderDesigner();touch()}
+function renderPalette(){const q=$('#qpal');q.innerHTML='';GROUPS.forEach(([g,l])=>l.forEach(t=>q.append(el('button',{class:'chip',onclick:()=>addComp(t)},'＋ '+t))));const p=$('#pal');p.innerHTML='';GROUPS.forEach(([g,l])=>{p.append(el('div',{class:'grp'},g));const row=el('div',{class:'pal'});l.forEach(t=>row.append(el('button',{class:'chip',onclick:()=>addComp(t)},'＋ '+t)));p.append(row)})}
+function renderDesigner(){const t=$('#tree');t.innerHTML='';
+ const row=(c,d)=>{const r=el('div',{class:'tr'+(c.name==sel?' s':''),style:'padding-left:'+(6+d*16)+'px',onclick:()=>selectComp(c.name)},(c.type=='Screen'?'📱 ':c.type=='Canvas'?'🖼 ':TY[c.type].nv?'⏱ ':'▫ ')+c.name,el('small',{},c.type));t.append(r);P.comps.filter(x=>x.parent==c.name).forEach(x=>row(x,d+1))};row(C('Screen1'),0);
+ const c=C(sel)||C('Screen1');const pr=$('#props');pr.innerHTML='';
+ pr.append(el('div',{style:'direction:ltr;font-weight:bold'},c.name+' ('+c.type+')'));
+ if(c.type!='Screen'){const inp=el('input',{type:'text',value:c.name,id:'rnm'});pr.append(el('div',{class:'rn'},inp,el('button',{class:'btn',onclick:()=>{const n=inp.value.trim();if(!/^[A-Za-z][A-Za-z0-9_]*$/.test(n)){toast('نام باید انگلیسی باشد، با حرف شروع شود و فاصله نداشته باشد');return}if(n!=c.name&&C(n)){toast('این نام قبلاً استفاده شده');return}renameComp(c.name,n);FL.renamed=1;renderDesigner();touch()}},'Rename'),
+  el('button',{class:'btn',onclick:()=>{const i=P.comps.indexOf(c);const sib=P.comps.map((x,k)=>[x,k]).filter(([x])=>x.parent==c.parent);const si=sib.findIndex(([x])=>x==c);if(si>0){const j=sib[si-1][1];[P.comps[i],P.comps[j]]=[P.comps[j],P.comps[i]];renderDesigner();touch()}}},'▲'),
+  el('button',{class:'btn',onclick:()=>{const i=P.comps.indexOf(c);const sib=P.comps.map((x,k)=>[x,k]).filter(([x])=>x.parent==c.parent);const si=sib.findIndex(([x])=>x==c);if(si<sib.length-1){const j=sib[si+1][1];[P.comps[i],P.comps[j]]=[P.comps[j],P.comps[i]];renderDesigner();touch()}}},'▼'),
+  el('button',{class:'btn dn',onclick:()=>{if(confirm('«'+c.name+'» حذف شود؟ بلوک‌های مربوط به آن هم پاک می‌شوند.')){delComp(c.name);renderDesigner();touch()}}},'🗑 Delete')))}
+ const g=el('div',{class:'pr'});pr.append(g);
+ for(const[k,d]of Object.entries(TY[c.type].p)){const kind=d[0];let inp;const chg=v=>{c.p[k]=v;FL['prop:'+c.name+'.'+k]=1;if(c.type=='Canvas'&&k=='Height')renderPhone();touch()};
+  if(kind=='t'){inp=el('input',{type:'text',value:c.p[k],oninput:e=>chg(e.target.value)})}
+  else if(kind=='n'){inp=el('input',{type:'number',inputmode:'decimal','data-pk':k,value:c.p[k],oninput:e=>{if(e.target.value!==''&&!isNaN(+e.target.value))chg(+e.target.value)}})}
+  else if(kind=='b'){inp=el('input',{type:'checkbox',checked:c.p[k],onchange:e=>chg(e.target.checked)})}
+  else if(kind=='s'){inp=el('select',{onchange:e=>chg(e.target.value)},d[2].map(o=>el('option',{value:o,selected:o==c.p[k]},o||'(None)')))}
+  else if(kind=='c'){const cur=c.p[k];const opts=Object.entries(COLORS);if(!opts.some(([,v])=>v==cur))opts.push(['Custom '+cur,cur]);inp=el('select',{onchange:e=>chg(e.target.value)},opts.map(([n,v])=>el('option',{value:v,selected:v==cur},n)))}
+  g.append(el('label',{},k),inp)}
+ if(c.type=='Canvas')g.append(el('label',{},'Width'),el('span',{style:'color:var(--mu)'},'Fill parent (320)'))}
+/* ===== منو (bottom sheet) ===== */
+function menu(title,items){const stack=[{title,items}];const ov=el('div',{class:'ov',onclick:e=>{if(e.target==ov)ov.remove()}});const box=el('div',{class:'sheet'});ov.append(box);document.body.append(ov);
+ function draw(){const cur=stack[stack.length-1];box.innerHTML='';box.append(el('div',{class:'sh-h'},stack.length>1?el('button',{onclick:()=>{stack.pop();draw()}},'◀ بازگشت'):el('span'),el('b',{},cur.title),el('button',{onclick:()=>ov.remove()},'✕')));
+  const l=el('div',{class:'sh-l'});if(!cur.items.length)l.append(el('div',{class:'tip'},'موردی وجود ندارد'));cur.items.forEach(it=>l.append(el('button',{class:'sh-i',onclick:()=>{if(it.sub){stack.push({title:it.t,items:it.sub});draw()}else{ov.remove();it.f()}}},it.t+(it.sub?'  ›':''))));box.append(l)}draw()}
+const readable=c=>PROPS(c.type);
+const settable=c=>Object.keys(TY[c.type].p);
+const defFor=(type,p)=>{const d=TY[type].p[p];if(!d)return N(0);switch(d[0]){case'n':return N(0);case't':return S_('');case'b':return BO(true);case'c':return CL('#e53935');default:return S_(d[1])}};
+function exprItems(ctx,set){
+ const cmp=['<','≤','=','≠','≥','>'];
+ const it=[
+  {t:'عدد   123',f:()=>set(N(0))},
+  {t:'متن   " "',f:()=>set(S_(''))},
+  {t:'ریاضی   a + b  ،  a − b  ،  a × b  ،  a ÷ b  ،  mod',sub:['+','-','*','/','mod'].map(o=>({t:'a '+SYM[o]+' b',f:()=>set(OP(o,N(0),N(0)))}))},
+  {t:'عدد تصادفی   random integer from … to …',f:()=>set(RN(N(0),N(100)))},
+  {t:'مقایسه   a < b  ،  a = b  ...',sub:cmp.map(o=>({t:'a '+o+' b',f:()=>set(CM(o,N(0),N(0)))}))},
+  {t:'منطق   true / false / and / or / not',sub:[{t:'true',f:()=>set(BO(true))},{t:'false',f:()=>set(BO(false))},{t:'a and b',f:()=>set(LG('and',BO(true),BO(true)))},{t:'a or b',f:()=>set(LG('or',BO(true),BO(true)))},{t:'not a',f:()=>set(NT(BO(true)))}]},
+  {t:'اتصال متن   join',f:()=>set(JN(S_(''),S_(''),S_('')))},
+  {t:'رنگ   make color / رنگ ثابت',sub:[{t:'make color (r, g, b)',f:()=>set(MC(N(255),N(0),N(0)))}].concat(Object.entries(COLORS).filter(([n])=>n!='None').map(([n,v])=>({t:n,f:()=>set(CL(v))})))}];
+ const gl=P.blocks.filter(b=>b.t=='gl');if(gl.length)it.push({t:'مقدار متغیر   get global …',sub:gl.map(b=>({t:'get global '+b.n,f:()=>set(GV(b.n))}))});
+ it.push({t:'ویژگی یک شیء   Component.Property',sub:P.comps.map(c=>({t:c.name+'  ('+c.type+')',sub:readable(c).map(p=>({t:c.name+'.'+p,f:()=>set(PR(c.name,p))}))}))});
+ it.push({t:'خود شیء   (برای مقایسه با other)',sub:P.comps.filter(c=>c.type!='Screen').map(c=>({t:c.name,f:()=>set(CO(c.name))}))});
+ if(ctx.args.length)it.push({t:'ورودی رویداد   '+ctx.args.join(' , '),sub:ctx.args.map(a=>({t:'get '+a,f:()=>set(AR(a))}))});
+ it.push({t:'🗑 خالی کردن این سوکت',f:()=>set(null)});return it}
+function stmtItems(ctx,list){const add=s=>{list.push(s);rb()};
+ const it=[{t:'set  Component.Property  to …',sub:P.comps.filter(c=>settable(c).length).map(c=>({t:c.name+'  ('+c.type+')',sub:settable(c).map(p=>({t:'set '+c.name+'.'+p,f:()=>add(SET(c.name,p,defFor(c.type,p)))}))}))},
+  {t:'if … then',f:()=>add(IF(BO(true),[],null))},{t:'if … then … else',f:()=>add(IF(BO(true),[],[]))}];
+ const gl=P.blocks.filter(b=>b.t=='gl');if(gl.length)it.splice(1,0,{t:'set global … to …',sub:gl.map(b=>({t:'set global '+b.n,f:()=>add(SG(b.n,N(0)))}))});
+ const calls=[];P.comps.forEach(c=>(METH[c.type]||[]).forEach(m=>calls.push({t:'call '+c.name+'.'+m,f:()=>add(CALL(c.name,m))})));if(calls.length)it.push({t:'call … (فراخوانی تابع)',sub:calls});return it}
+/* ===== رندر بلوک‌ها ===== */
+const rb=()=>{renderBlocks();touch()};
+function inp(o,k,num){const i=el('input',{type:'text',inputmode:num?'decimal':'text',value:o[k]});const w=()=>{i.style.width=(Math.max(2,String(i.value).length)+2)+'ch'};w();i.oninput=()=>{if(num){if(i.value!==''&&!isNaN(+i.value))o[k]=+i.value}else o[k]=i.value;w();touch()};if(num)i.onblur=()=>{i.value=o[k];w()};return i}
+function sel_(opts,o,k,after){return el('select',{onchange:e=>{o[k]=e.target.value;after&&after()}},opts.map(v=>el('option',{value:v,selected:v==o[k]},v)))}
+function X(e,set,ctx){
+ const pick=()=>menu('بلوک را انتخاب کنید',exprItems(ctx,v=>{set(v);rb()}));
+ if(!e)return el('button',{class:'sock',onclick:pick},'＋');
+ const h=el('button',{class:'hd',title:'تغییر / حذف این بلوک',onclick:pick},'▾');const sub=i=>X(e.x[i],v=>{e.x[i]=v},ctx);let cls='ma',b=[];
+ switch(e.k){
+  case'num':b=[inp(e,'v',true)];break;
+  case'str':cls='tx';b=['“',inp(e,'v',false),'”'];break;
+  case'bool':cls='lg';b=[sel_(['true','false'],{v:String(e.v)},'v')];b[0].onchange=ev=>{e.v=ev.target.value=='true';touch()};break;
+  case'col':cls='cl';b=[el('select',{onchange:ev=>{e.v=ev.target.value;touch()}},Object.entries(COLORS).map(([n,v])=>el('option',{value:v,selected:v==e.v},n)))];break;
+  case'gv':cls='vr';b=['get global ',sel_(P.blocks.filter(x=>x.t=='gl').map(x=>x.n),e,'n',()=>touch())];break;
+  case'prop':cls='cm';b=[el('select',{onchange:ev=>{e.c=ev.target.value;if(!readable(C(e.c)).includes(e.p))e.p=readable(C(e.c))[0];rb()}},P.comps.map(c=>el('option',{value:c.name,selected:c.name==e.c},c.name))),'.',C(e.c)?sel_(readable(C(e.c)),e,'p',()=>touch()):e.p];break;
+  case'arg':cls='vr';b=['get ',sel_(ctx.args.length?ctx.args:[e.n],e,'n',()=>touch())];break;
+  case'comp':cls='cm';b=[sel_(P.comps.map(c=>c.name),e,'n',()=>touch())];break;
+  case'op':b=['(',sub(0),sel_(['+','-','*','/','mod'],e,'o',()=>rb()),sub(1),')'];b[2].innerHTML='';['+','-','*','/','mod'].forEach(o=>b[2].append(el('option',{value:o,selected:o==e.o},SYM[o])));break;
+  case'cmp':cls='lg';b=[sub(0),el('select',{onchange:ev=>{e.o=ev.target.value;touch()}},['<','≤','=','≠','≥','>'].map(o=>el('option',{value:o,selected:o==e.o},o))),sub(1)];break;
+  case'logic':cls='lg';b=[sub(0),sel_(['and','or'],e,'o',()=>touch()),sub(1)];break;
+  case'not':cls='lg';b=['not ',sub(0)];break;
+  case'rnd':b=['random integer from ',sub(0),' to ',sub(1)];break;
+  case'join':cls='tx';b=['join ',sub(0),sub(1),sub(2)];break;
+  case'color':cls='cl';b=['make color ',sub(0),sub(1),sub(2)];break;
+ }
+ return el('span',{class:'ex '+cls},h,b)}
+function stmtList(list,ctx){const box=el('div',{class:'bd'});
+ list.forEach((s,i)=>{const row=el('div',{});const ctl=[el('button',{class:'mini',title:'حذف',onclick:()=>{list.splice(i,1);rb()}},'✕'),el('button',{class:'mini',title:'بالا',onclick:()=>{if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];rb()}}},'↑'),el('button',{class:'mini',title:'پایین',onclick:()=>{if(i<list.length-1){[list[i+1],list[i]]=[list[i],list[i+1]];rb()}}},'↓')];
+  if(s.s=='set'){const comps=P.comps.filter(c=>settable(c).length);row.append(el('div',{class:'sb set'},ctl,el('span',{class:'kw'},'set'),
+   el('select',{onchange:e=>{s.c=e.target.value;if(!settable(C(s.c)).includes(s.p))s.p=settable(C(s.c))[0];s.e=defFor(ctype(s.c),s.p);rb()}},comps.map(c=>el('option',{value:c.name,selected:c.name==s.c},c.name))),'.',
+   C(s.c)?el('select',{onchange:e=>{s.p=e.target.value;s.e=defFor(ctype(s.c),s.p);rb()}},settable(C(s.c)).map(p=>el('option',{selected:p==s.p},p))):s.p,el('span',{class:'kw'},'to'),X(s.e,v=>{s.e=v},ctx)))}
+  else if(s.s=='sg'){row.append(el('div',{class:'sb sg'},ctl,el('span',{class:'kw'},'set global'),sel_(P.blocks.filter(b=>b.t=='gl').map(b=>b.n),s,'n',()=>touch()),el('span',{class:'kw'},'to'),X(s.e,v=>{s.e=v},ctx)))}
+  else if(s.s=='call'){row.append(el('div',{class:'sb call'},ctl,el('span',{class:'kw'},'call'),s.c+'.'+s.m))}
+  else if(s.s=='if'){const wrap=el('div',{class:'sb if'},el('div',{class:'if-h'},ctl,el('span',{class:'kw'},'if'),X(s.cond,v=>{s.cond=v},ctx),el('span',{class:'kw'},'then')),stmtList(s.then,ctx));
+   if(s.els){wrap.append(el('div',{class:'if-h'},el('span',{class:'kw'},'else'),el('button',{class:'mini',onclick:()=>{s.els=null;rb()}},'حذف else')),stmtList(s.els,ctx))}else wrap.append(el('button',{class:'mini',onclick:()=>{s.els=[];rb()}},'＋ else'));row.append(wrap)}
+  box.append(row)});
+ box.append(el('button',{class:'add',onclick:()=>menu('افزودن دستور',stmtItems(ctx,list))},'＋ افزودن دستور'));return box}
+function renderBlocks(){const w=$('#ws');w.innerHTML='';
+ if(!P.blocks.length)w.append(el('div',{class:'tip',style:'direction:rtl;text-align:right'},'هنوز بلوکی ندارید. دکمه «＋ بلوک جدید» را بزنید و یک رویداد (مثل Button.Click) انتخاب کنید.'));
+ P.blocks.forEach((b,i)=>{
+  if(b.t=='gl'){const nm=el('input',{class:'nm',type:'text',value:b.n});nm.onchange=()=>{const o=b.n,n=nm.value.trim();if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(n)||P.blocks.some(x=>x!=b&&x.t=='gl'&&x.n==n)){toast('نام متغیر نامعتبر یا تکراری است');nm.value=o;return}walkAll(s=>{if(s.s=='sg'&&s.n==o)s.n=n},e=>{if(e.k=='gv'&&e.n==o)e.n=n});b.n=n;rb()};
+   w.append(el('div',{class:'glb'},el('button',{class:'mini',onclick:()=>{P.blocks.splice(i,1);rb()}},'✕'),el('span',{class:'kw'},'initialize global'),nm,el('span',{class:'kw'},'to'),X(b.e,v=>{b.e=v},{args:[]})))}
+  else{const ctx={args:argsOf(b)};w.append(el('div',{class:'evb'},el('div',{class:'hdr'},el('button',{class:'mini',onclick:()=>{P.blocks.splice(i,1);rb()}},'✕'),el('span',{class:'kw'},'when'),b.c+'.'+b.ev,ctx.args.length?'('+ctx.args.join(', ')+')':'',el('span',{class:'kw'},'do')),stmtList(b.body,ctx)))}})}
+$('#addb').onclick=()=>{const it=[{t:'initialize global … to …  (متغیر جدید)',f:()=>{let n='var',i=1;while(P.blocks.some(b=>b.t=='gl'&&b.n==n+i))i++;P.blocks.unshift(GL(n+i,N(0)));rb()}}];
+ P.comps.forEach(c=>(EVS[c.type]||[]).forEach(([e,a])=>{if(!H(c.name,e))it.push({t:'when '+c.name+'.'+e+(a.length?'('+a.join(', ')+')':''),f:()=>{P.blocks.push(EV(c.name,e,[]));rb()}})}));
+ menu('بلوک جدید',it)};
+/* ===== کمک‌ها برای حل خودکار ===== */
+function ensure(type,name,parent,over,at){let c=C(name);if(!c){c=mk(type,name,parent,over);if(at!=null)P.comps.splice(at,0,c);else P.comps.push(c)}else Object.assign(c.p,over||{});return c}
+function setH(h){const i=P.blocks.findIndex(b=>b.t=='ev'&&b.c==h.c&&b.ev==h.ev);if(i>=0)P.blocks[i]=h;else P.blocks.push(h)}
+function setG(n,e){const g=P.blocks.find(b=>b.t=='gl'&&b.n==n);if(g)g.e=e;else{const k=P.blocks.filter(b=>b.t=='gl').length;P.blocks.splice(k,0,GL(n,e))}}
+const hasSet=(h,c,p)=>hasStmt(h,s=>s.s=='set'&&s.c==c&&(!p||s.p==p));
+const T=h=>'<div class="tip">'+h+'</div>',LB=h=>'<div class="lab">🔬 <b>آزمایش کن:</b> '+h+'</div>';
+const Bk=(rows)=>'<div style="direction:ltr;text-align:left;font:13px monospace">'+rows.map(([i,c,t])=>`<div style="margin:2px 0 2px ${i*18}px;background:${c};color:#fff;border-radius:6px;padding:3px 8px;width:fit-content;max-width:100%">${t}</div>`).join('')+'</div>';
+const gold='#c79a1c',grn='#2f8f6a',org='#d4691c',vio='#7a4cc4';
+const labels=()=>P.comps.filter(c=>c.type=='Label'),btns=()=>P.comps.filter(c=>c.type=='Button');
+/* ===== بخش ۱ ===== */
+const L1=[
+{t:'ورود به App Inventor',w:'login',h:'<p>App Inventor یک سرویس رایگان و آنلاین است؛ پس باید <b>اینترنت</b> و یک <b>حساب Gmail</b> داشته باشید.</p><ol><li>در مرورگر گوشی بنویسید <b class="ltr">appinventor.mit.edu</b> و روی <b>Create Apps</b> بزنید.</li><li>حساب Gmail را انتخاب و <b>Continue</b> کنید.</li><li>در Terms of Service گزینه <b>I accept the terms of service</b> را بزنید.</li><li>در نظرسنجی <b>Skip for Now, go to MIT App Inventor</b> را بزنید.</li><li>در پنجره خوش‌آمد، <b>Do Not Show Again</b> را تیک بزنید و <b>Continue</b> کنید.</li></ol>'+T('📱 اگر سایت در گوشی درست نمایش داده نشد، در منوی مرورگر گزینه <b>Desktop site</b> را فعال کنید.')+T('ℹ️ <b>این برنامه یک شبیه‌ساز تمرینی است و بدون اینترنت کار می‌کند.</b> خودِ سایت App Inventor به اینترنت و حساب Gmail نیاز دارد و روی گوشی کار با آن سخت است (صفحه کوچک و کشیدن بلوک‌ها). اگر به رایانه و اینترنت دسترسی داری (مثلاً در مدرسه)، پس از تمرین اینجا همین مراحل را روی سایت اصلی انجام بده.')+'<p>👇 همین مراحل را پایین تمرین کنید؛ فقط همان دکمه‌ای را بزنید که کتاب می‌گوید.</p>'},
+{t:'ساخت پروژه جدید',w:'proj',h:'<ol><li>روی <b>Start new project</b> بزنید.</li><li>یک نام <b>انگلیسی</b> بنویسید، مثلاً <b class="ltr">Mario_Coin</b>.</li><li>روی <b>OK</b> بزنید.</li></ol>'+T('اگر در نام فاصله بگذارید، نرم‌افزار آن را به <b>_</b> تبدیل می‌کند (Test 1 ← Test_1). نام نباید فارسی باشد و باید با حرف شروع شود.')+'<p>👇 تمرین کنید: اول با نام پیش‌فرض OK بزنید، بعد نام درست، بعد یک نام فارسی.</p>'},
+{t:'آشنایی با Designer',sim:1,mode:'d',h:'<p>پنجره دو سربرگ دارد: <b>Designer</b> (طراحی ظاهر) و <b>Blocks</b> (کدنویسی). Designer چهار بخش دارد — <u>روی نام هر بخش بزنید</u> تا در شبیه‌ساز نشانتان بدهم:</p><ul><li><span class="ref" data-hl="palette">① Palette</span>: همهٔ اشیا (Button، Label …). در سایت اصلی با drag &amp; drop، اینجا با یک لمس به صفحه اضافه می‌شوند.</li><li><span class="ref" data-hl="viewer">② Viewer</span>: ظاهر برنامه (همین گوشی). شیء را لمس کنید تا انتخاب شود.</li><li><span class="ref" data-hl="comps">③ All Components</span>: فهرست اشیای صفحه.</li><li><span class="ref" data-hl="props">④ Properties</span>: رنگ، اندازه، متن و … برای شیء انتخاب‌شده.</li></ul>'+T('دکمه‌های <b>＋ Label</b>، <b>＋ Button</b> و … (همان Palette) دقیقاً <u>بالای گوشی</u> هستند؛ لازم نیست پایین بروید. در این شبیه‌ساز اشیا کنار هم می‌نشینند تا جا بماند؛ در App Inventor واقعی زیر هم می‌آیند.'),
+ tasks:[{t:'یک <b>Label</b> به صفحه اضافه کنید (دکمهٔ «＋ Label» درست بالای گوشی)',ok:()=>labels().length>0},{t:'یک <b>Button</b> به صفحه اضافه کنید',ok:()=>btns().length>0},{t:'روی Label داخل گوشی (Viewer) بزنید تا انتخاب شود و Properties عوض شود',ok:()=>!!FL['sel:Label']}],
+ quiz:[{q:'می‌خواهید رنگ پس‌زمینهٔ یک Button را عوض کنید. کجا می‌روید؟',o:['Palette','Properties','Viewer'],a:1,y:'درست! Properties ویژگی‌های شیء انتخاب‌شده را نشان می‌دهد.'},{q:'برای اضافه کردن یک Label جدید به صفحه از کدام بخش شروع می‌کنید؟',o:['Palette','Blocks','All Components'],a:0,y:'Palette فروشگاه همهٔ اشیاست.'},{q:'فهرست همهٔ اشیایی که تا حالا ساخته‌اید کجاست؟',o:['Properties','All Components','Palette'],a:1,y:'All Components همهٔ اشیای صفحه را فهرست می‌کند (برای Rename و Delete هم همان‌جاست).'}],
+ solve:()=>{ensure('Label','Label1','Screen1');ensure('Button','Button1','Screen1')},hint:'بالای گوشی روی «＋ Label» و بعد «＋ Button» بزنید.'},
+{t:'تنظیم Properties و Rename',sim:1,mode:'d',h:'<p>یک شیء را در Viewer یا در All Components انتخاب کنید و در Properties:</p><ul><li><b>Text</b> را تغییر دهید — <u>همان لحظه</u> روی گوشی عوض می‌شود.</li><li><b>BackgroundColor / FontSize</b> را عوض کنید.</li><li><b>Visible</b> را خاموش کنید تا شیء محو (مخفی) شود.</li><li>با <b>Rename</b> نام را معنی‌دار کنید (Button1 ← BtnHello).</li></ul>'+T('نام‌ها را معنی‌دار بگذارید؛ وقتی ۱۰ تا Label دارید، پیدا کردن Label مورد نظر در Blocks سخت می‌شود. نام باید انگلیسی و بدون فاصله باشد (اشتباه بنویسید تا خطا را ببینید!).'),
+ tasks:[{t:'متن Button را «سلام» کنید',ok:()=>btns().some(b=>b.p.Text.trim()=='سلام')},{t:'نام Button را به <b class="ltr">BtnHello</b> تغییر دهید (Rename)',ok:()=>!!C('BtnHello')&&C('BtnHello').type=='Button'},{t:'BackgroundColor دکمه را عوض کنید (مثلاً Yellow)',ok:()=>btns().some(b=>b.p.BackgroundColor!='#e0e0e0')},{t:'FontSize مربوط به Label را روی ۲۴ یا بیشتر بگذارید',ok:()=>labels().some(l=>l.p.FontSize>=24)}],
+ solve:()=>{ensure('Label','Label1','Screen1');const b=btns()[0]||ensure('Button','Button1','Screen1');b.p.Text='سلام';b.p.BackgroundColor=COLORS.Yellow;if(!C('BtnHello'))renameComp(b.name,'BtnHello');labels()[0].p.FontSize=24},hint:'Button را انتخاب کنید ← در Properties فیلد Text را پاک و «سلام» را تایپ کنید. نام را در کادر بالای Properties بنویسید و Rename را بزنید.'},
+{t:'سربرگ Blocks — اولین برنامه',sim:1,mode:'b',h:'<p>در Blocks برنامه را با بلوک‌های پازل‌مانند می‌سازید. گروه‌های Built-in:</p><ul><li><b>Control</b>: شرط if</li><li><b>Logic</b>: true/false و and/or/not</li><li><b>Math</b>: جمع، تفریق، عدد تصادفی</li><li><b>Text</b>: متن و join</li><li><b>Variables</b>: ساخت متغیر</li></ul><p>اینجا هم «＋» ها همین کار را می‌کنند. برنامهٔ زیر را بسازید:</p>'+Bk([[0,gold,'when BtnHello.Click'],[1,grn,'set Label1.Text to "سلام"']])+T('وقتی در سربرگ Blocks هستید، برنامه <b>همان لحظه</b> روی گوشی اجرا می‌شود (مثل AI Companion). هر چه تغییر دهید فوراً اثرش را می‌بینید.'),
+ tasks:[{t:'<b>＋ بلوک جدید</b> ← <span class="ltr">when BtnHello.Click</span> را بسازید',ok:()=>btns().some(b=>H(b.name,'Click'))},{t:'داخلش <b>＋ افزودن دستور</b> ← <span class="ltr">set Label1.Text</span> و مقدارش را متن «سلام» بگذارید',ok:()=>btns().some(b=>hasStmt(H(b.name,'Click'),s=>s.s=='set'&&ctype(s.c)=='Label'&&s.p=='Text'))},{t:'دکمهٔ روی گوشی را لمس کنید و تغییر متن را ببینید',ok:()=>!!FL.click&&btns().some(b=>hasStmt(H(b.name,'Click'),s=>s.s=='set'&&ctype(s.c)=='Label'))}],
+ solve:()=>{ensure('Label','Label1','Screen1');const b=btns()[0]||ensure('Button','Button1','Screen1');b.p.Text='سلام';if(!C('BtnHello'))renameComp(b.name,'BtnHello');setH(EV('BtnHello','Click',[SET(labels()[0].name,'Text',S_('سلام'))]))},hint:'＋ بلوک جدید ← when BtnHello.Click. سپس درون آن ＋ افزودن دستور ← set … to … ← Label1 ← Text. در سوکت ＋ بزنید و «متن» را انتخاب کنید و «سلام» بنویسید.'+'',lab:'متن را به «خداحافظ» تغییر دهید؛ یا یک بلوک دوم اضافه کنید که رنگ Label را عوض کند (set Label1.TextColor).'},
+{t:'تست روی گوشی (AI Companion)',w:'conn',h:'<ol><li>برنامهٔ <b>MIT AI2 Companion</b> را روی گوشی دیگر نصب کنید.</li><li>هر دو دستگاه به <b>یک شبکه Wi‑Fi</b> وصل باشند.</li><li>در سایت: منوی <b>Connect ← AI Companion</b></li><li>در Companion کد شش‌حرفی را <b>تایپ کنید</b> (کپی کار نمی‌کند) و Connect with code بزنید.</li></ol>'+T('راه‌های دیگر: شبیه‌ساز Emulator یا کابل USB.')+T('📱 اگر فقط یک گوشی داری، این مرحله برایت ممکن نیست؛ ساده‌ترین راه همان ساخت APK در درس بعد است.')+'<p>👇 اتصال را تمرین کنید؛ Wi‑Fi را عوض کنید تا خطا را ببینید.</p>'},
+{t:'تحویل: ساخت APK',w:'apk',h:'<p>اگر فقط یک گوشی دارید: منوی <b>Build ← Android App (.apk)</b>. بعد از ساخته شدن، فایل را دانلود و نصب کنید (نصب از منبع ناشناخته را تأیید کنید).</p><p>گزینهٔ <b>.aab</b> فقط برای آپلود در گوگل‌پلی است و QR نمی‌دهد.</p>'+T('✅ بخش ۱ تمام شد! به <b>بخش ۲</b> بروید و یک بازی کامل بسازید.')}
+];
+/* ===== بخش ۲ ===== */
+const SOL={
+ 1:()=>{let k=1;[['Score','Score:'],['score','0'],['Stage','Stage:'],['stage','1']].forEach(([n,t])=>{if(!C(n))ensure('Label',n,'Screen1',{Text:t,FontBold:n=='Score'||n=='Stage'},k);k++});ensure('Canvas','Canvas1','Screen1',{Height:360,BackgroundColor:COLORS['Light Gray']});ensure('ImageSprite','img','Canvas1',{X:138,Y:300});ensure('Ball','coin','Canvas1',{Radius:10,PaintColor:COLORS.Yellow,X:150,Y:0});ensure('Clock','Clock1','Screen1');ensure('Sound','Sound1','Screen1')},
+ 2:()=>{setG('level_number',N(0));setG('step',N(0))},
+ 3:()=>setH(EV('Screen1','Initialize',[SET('img','Y',OP('-',PR('Canvas1','Height'),PR('img','Height'))),SET('img','X',OP('-',OP('/',PR('Canvas1','Width'),N(2)),N(22))),SET('img','Picture',S_('r1.png')),SET('coin','Y',N(0)),SET('coin','X',RN(N(0),PR('Screen1','Width'))),SET('coin','Speed',N(3)),SET('coin','Heading',N(270))])),
+ 4:()=>{C('Clock1').p.TimerInterval=100;setH(EV('Clock1','Timer',[IF(CM('≤',PR('coin','Y'),OP('-',PR('Canvas1','Height'),N(43))),[SET('coin','Y',OP('+',PR('coin','Y'),N(3)))],[SET('coin','Y',N(0)),SET('coin','X',RN(N(0),PR('Screen1','Width')))])]))},
+ 5:()=>setH(EV('Canvas1','Touched',[SG('step',OP('+',GV('step'),N(1))),IF(CM('<',AR('x'),OP('/',PR('Canvas1','Width'),N(2))),[SET('img','X',OP('-',PR('img','X'),N(10)))],[SET('img','X',OP('+',PR('img','X'),N(10)))]),SET('img','Picture',JN(S_('r'),OP('+',OP('mod',GV('step'),N(4)),N(1)),S_('.png')))])),
+ 6:()=>setH(EV('coin','CollidedWith',[IF(CM('=',AR('other'),CO('img')),[SET('score','Text',OP('+',PR('score','Text'),N(1))),SG('level_number',OP('+',GV('level_number'),N(1))),SET('coin','Y',N(0)),SET('coin','X',RN(N(0),PR('Screen1','Width')))])])),
+ 7:()=>{C('Sound1').p.Source='coin.mp3';const h=H('coin','CollidedWith');if(h&&!hasStmt(h,s=>s.s=='call'))h.body.unshift(CALL('Sound1','Play'))},
+ 8:()=>{const h=H('coin','CollidedWith');if(!h)return;const f=h.body.find(s=>s.s=='if');if(f&&!f.then.some(s=>s.s=='if'))f.then.push(IF(CM('=',GV('level_number'),N(10)),[SET('stage','Text',OP('+',PR('stage','Text'),N(1))),SET('coin','Speed',OP('+',PR('coin','Speed'),N(1))),SET('Canvas1','BackgroundColor',MC(RN(N(0),N(255)),RN(N(0),N(255)),RN(N(0),N(255)))),SG('level_number',N(0))]))}
+};
+const L2=[
+{t:'۱) ایده و طراحی ظاهر',h:'<p>بازی: یک سکه از بالا می‌افتد؛ با لمس چپ/راست صفحه، آدمک را حرکت می‌دهید تا سکه را بگیرد. هر سکه ۱ امتیاز؛ هر ۱۰ سکه یک مرحله بالاتر و سریع‌تر.</p><p>در Designer اضافه و <b>Rename</b> کنید (نام‌ها دقیقاً همین باشد، چون در بلوک‌ها استفاده می‌شود):</p><ul><li><b class="ltr">Canvas1</b> (زمین بازی) و داخلش <b>ImageSprite</b> با نام <b class="ltr">img</b> (آدمک) و <b>Ball</b> با نام <b class="ltr">coin</b></li><li>چهار Label: <b class="ltr">Score</b> (متن «Score:»)، <b class="ltr">score</b> (متن 0)، <b class="ltr">Stage</b> (متن «Stage:») و <b class="ltr">stage</b> (متن 1)</li><li><b class="ltr">Clock1</b> (زمان‌سنج) و <b class="ltr">Sound1</b> (صدا) — غیرمرئی‌اند و زیر گوشی نمایش داده می‌شوند.</li></ul>'+T('📁 در سایت اصلی برای آدمک به چهار تصویر (r1.png تا r4.png) نیاز داری. آن‌ها را معلمت می‌دهد، یا چهار عکس کوچک خودت را با همین نام‌ها ذخیره کن. در این شبیه‌ساز نیازی به فایل نیست.')+T('نکته: ImageSprite و Ball را فقط داخل Canvas می‌توان گذاشت. با کشیدن آدمک و سکه روی Canvas می‌توانید جایشان را هم عوض کنید. تصویرها (r1.png …) نباید فارسی باشند.')+LB('Radius سکه را ۲۰ کنید و PaintColor را عوض کنید؛ آدمک را روی Canvas بکشید.'),
+ tasks:[{t:'Canvas با نام <b class="ltr">Canvas1</b>',ok:()=>ctype('Canvas1')=='Canvas'},{t:'ImageSprite با نام <b class="ltr">img</b> داخل Canvas1',ok:()=>ctype('img')=='ImageSprite'&&C('img').parent=='Canvas1'},{t:'Ball با نام <b class="ltr">coin</b> داخل Canvas1 با Radius حداقل ۸',ok:()=>ctype('coin')=='Ball'&&C('coin').parent=='Canvas1'&&C('coin').p.Radius>=8},{t:'چهار Label: Score («Score:»)، score (0)، Stage («Stage:»)، stage (1)',ok:()=>[['Score','Score:'],['score','0'],['Stage','Stage:'],['stage','1']].every(([n,t])=>ctype(n)=='Label'&&C(n).p.Text.trim()==t)},{t:'Clock1 و Sound1',ok:()=>ctype('Clock1')=='Clock'&&ctype('Sound1')=='Sound'}],solve:SOL[1],hint:'اول Canvas را اضافه کنید. بعد ImageSprite و Ball (خودکار داخل Canvas می‌روند). هر شیء را انتخاب کنید، نامش را بنویسید و Rename بزنید.'},
+{t:'۲) متغیرها',mode:'b',h:'<p>متغیر جایی در حافظه است که مقدارش عوض می‌شود. در Blocks از «＋ بلوک جدید» گزینهٔ <b>initialize global</b> را بزنید:</p><ul><li><b class="ltr">step</b>: شمارندهٔ قدم‌ها (برای عوض کردن تصویر آدمک) = 0</li><li><b class="ltr">level_number</b>: تعداد سکه‌های گرفته‌شده در این مرحله = 0</li></ul>'+Bk([[0,org,'initialize global level_number to 0'],[0,org,'initialize global step to 0']])+'<p>نام متغیر را در کادرش بنویسید. متغیر سراسری (global) در همهٔ بلوک‌ها قابل استفاده است. وقتی برنامه را اجرا می‌کنید، مقدار متغیرها زیر گوشی نمایش داده می‌شود.</p>',
+ tasks:[{t:'متغیر <b class="ltr">level_number</b> با مقدار 0',ok:()=>P.blocks.some(b=>b.t=='gl'&&b.n=='level_number'&&b.e&&b.e.k=='num'&&b.e.v==0)},{t:'متغیر <b class="ltr">step</b> با مقدار 0',ok:()=>P.blocks.some(b=>b.t=='gl'&&b.n=='step'&&b.e&&b.e.k=='num'&&b.e.v==0)}],solve:SOL[2],hint:'＋ بلوک جدید ← initialize global … to … . نام را تغییر دهید (var1 ← step). مقدار پیش‌فرض همان عدد 0 است.'},
+{t:'۳) Screen1.Initialize',mode:'b',h:'<p>این رویداد هنگام باز شدن صفحه، یک بار اجرا می‌شود و وضعیت اولیه را می‌گذارد: جای آدمک، تصویر، سرعت و جهت سکه.</p><p><b>Heading</b>: ۰ راست، ۹۰ بالا، ۱۸۰ چپ، <b>۲۷۰ پایین</b>. <b>Speed</b>: چند پیکسل در هر Interval حرکت کند.</p>'+Bk([[0,gold,'when Screen1.Initialize'],[1,grn,'set img.Y to Canvas1.Height − img.Height'],[1,grn,'set img.Picture to "r1.png"'],[1,grn,'set coin.X to random integer from 0 to Screen1.Width'],[1,grn,'set coin.Speed to 3'],[1,grn,'set coin.Heading to 270']])+T('سکه چون Speed و Heading دارد، خودش حرکت می‌کند. برنامه را اجرا کنید (همین‌که در Blocks باشید اجراست) و سکه را ببینید.')+LB('Speed را ۱۰ کنید. Heading را ۰ کنید (سکه به کدام طرف می‌رود؟).'),
+ tasks:[{t:'رویداد <span class="ltr">when Screen1.Initialize</span>',ok:()=>!!H('Screen1','Initialize')},{t:'<span class="ltr">set img.Y</span> (آدمک پایین زمین بایستد)',ok:()=>hasSet(H('Screen1','Initialize'),'img','Y')},{t:'<span class="ltr">set coin.Speed</span> و <span class="ltr">set coin.Heading to 270</span>',ok:()=>hasSet(H('Screen1','Initialize'),'coin','Speed')&&hasStmt(H('Screen1','Initialize'),s=>s.s=='set'&&s.c=='coin'&&s.p=='Heading'&&s.e&&s.e.k=='num'&&s.e.v==270)},{t:'برنامه را اجرا کنید و سکه را ببینید که پایین می‌آید',ok:()=>!!FL.ran&&!!H('Screen1','Initialize')}],solve:()=>{SOL[1]();SOL[2]();SOL[3]()},hint:'＋ بلوک جدید ← when Screen1.Initialize. سپس ＋ افزودن دستور ← set … ← coin ← Speed. در سوکت ＋ بزنید ← عدد. برای Y آدمک: ریاضی ← a − b، و ویژگی Canvas1.Height و img.Height.'},
+{t:'۴) Clock1.Timer — افتادن سکه',mode:'b',h:'<p><b>Clock1.Timer</b> هر <b>TimerInterval</b> میلی‌ثانیه خودکار اجرا می‌شود. اگر سکه هنوز به زمین نرسیده (Y ≤ ارتفاع − 43) سه پیکسل پایین بیاید؛ وگرنه دوباره از بالا و از یک X تصادفی شروع کند.</p>'+Bk([[0,gold,'when Clock1.Timer'],[1,'#b9961a','if coin.Y ≤ Canvas1.Height − 43'],[2,grn,'then set coin.Y to coin.Y + 3'],[1,'#b9961a','else'],[2,grn,'set coin.Y to 0'],[2,grn,'set coin.X to random integer from 0 to Screen1.Width']])+T('TimerInterval یک Property است: در Designer، Clock1 را انتخاب کنید و آن را روی 100 بگذارید (پیش‌فرض 1000 است یعنی خیلی کند).')+LB('TimerInterval را ۲۰ و بعد ۱۰۰۰ کنید و سرعت را مقایسه کنید.'),
+ tasks:[{t:'Clock1.TimerInterval را در Designer روی ۲۰۰ یا کمتر بگذارید',ok:()=>ctype('Clock1')=='Clock'&&C('Clock1').p.TimerInterval<=200},{t:'<span class="ltr">when Clock1.Timer</span> با یک <b>if … else</b>',ok:()=>{const h=H('Clock1','Timer');return hasStmt(h,s=>s.s=='if'&&s.els)}},{t:'شرط: coin.Y ≤ Canvas1.Height − 43 (مقایسه ≤)',ok:()=>hasStmt(H('Clock1','Timer'),s=>s.s=='if'&&s.cond&&s.cond.k=='cmp'&&s.cond.o=='≤')},{t:'در then و else مقدار coin.Y را تنظیم کنید (+3 / 0)',ok:()=>{const h=H('Clock1','Timer');let a=0;walkS(h?h.body:[],s=>{if(s.s=='set'&&s.c=='coin'&&s.p=='Y')a++});return a>=2}},{t:'اجرا شود: رویداد Timer کار کرده باشد',ok:()=>!!FL['ev:Clock1.Timer']}],solve:()=>{for(let i=1;i<=4;i++)SOL[i]()},hint:'پایین‌ترین بلوک if را با «if … then … else» از منوی افزودن دستور بسازید. در شرط: مقایسه ← a ≤ b؛ سمت چپ ویژگی coin.Y، سمت راست ریاضی ← a − b (Canvas1.Height و 43).'},
+{t:'۵) Canvas.Touched — حرکت آدمک',mode:'b',h:'<p>رویداد <b>Touched(x, y)</b> وقتی اجرا می‌شود که کاربر Canvas را لمس کند. x جای لمس است. اگر لمس در نیمهٔ چپ بود X آدمک ۱۰ کم و اگر راست بود ۱۰ زیاد می‌شود. هر بار هم step یکی زیاد می‌شود و تصویر آدمک عوض می‌شود تا راه رفتن را ببینید.</p>'+Bk([[0,gold,'when Canvas1.Touched(x, y)'],[1,org,'set global step to step + 1'],[1,'#b9961a','if x &lt; Canvas1.Width ÷ 2'],[2,grn,'then set img.X to img.X − 10'],[1,'#b9961a','else'],[2,grn,'set img.X to img.X + 10'],[1,grn,'set img.Picture to join("r", (step mod 4) + 1, ".png")']])+T('چهار تصویر داریم (r1..r4)؛ <b>step mod 4</b> عددی بین ۰ تا ۳ می‌دهد و با 1+ می‌شود ۱ تا ۴. (نگه داشتن انگشت روی صفحه = لمس پشت‌سرهم)')+LB('عدد ۱۰ را ۳۰ کنید. «mod 4» را «mod 2» کنید و تصویر راه‌رفتن را ببینید.'),
+ tasks:[{t:'رویداد <span class="ltr">when Canvas1.Touched</span>',ok:()=>!!H('Canvas1','Touched')},{t:'<span class="ltr">set global step</span> یکی زیاد شود',ok:()=>hasStmt(H('Canvas1','Touched'),s=>s.s=='sg'&&s.n=='step')},{t:'if با شرط x &lt; Canvas1.Width ÷ 2 و تغییر img.X در then/else',ok:()=>{const h=H('Canvas1','Touched');let a=0;walkS(h?h.body:[],s=>{if(s.s=='set'&&s.c=='img'&&s.p=='X')a++});return a>=2&&hasStmt(h,s=>s.s=='if')}},{t:'<span class="ltr">set img.Picture to join(…)</span> با mod 4',ok:()=>hasSet(H('Canvas1','Touched'),'img','Picture')},{t:'اجرا کنید و صفحه را لمس کنید (چپ و راست)',ok:()=>!!FL['ev:Canvas1.Touched']}],solve:()=>{for(let i=1;i<=5;i++)SOL[i]()},hint:'متغیر را با «set global … to» ← step و ریاضی a + b بسازید. ورودی x را در سوکت از «ورودی رویداد» انتخاب کنید. join سه سوکت دارد: متن r، عدد، متن .png'},
+{t:'۶) coin.CollidedWith — گرفتن سکه',mode:'b',h:'<p>این رویداد وقتی اجرا می‌شود که سکه با شیء دیگری برخورد کند؛ آن شیء در ورودی <b>other</b> می‌آید. اگر <b>other = img</b> بود:</p>'+Bk([[0,gold,'when coin.CollidedWith(other)'],[1,'#b9961a','if other = img'],[2,grn,'then set score.Text to score.Text + 1'],[2,org,'set global level_number to level_number + 1'],[2,grn,'set coin.Y to 0'],[2,grn,'set coin.X to random integer from 0 to Screen1.Width']])+T('برای «img» در مقایسه، از منوی سوکت گزینهٔ <b>خود شیء</b> را بزنید. اگر مقداری که با + جمع می‌کنید عدد نباشد، همان‌جا خطا می‌گیرید (قاب قرمز زیر گوشی).')+LB('عدد ۱ را ۵ کنید تا هر سکه ۵ امتیاز بدهد.'),
+ tasks:[{t:'رویداد <span class="ltr">when coin.CollidedWith(other)</span>',ok:()=>!!H('coin','CollidedWith')},{t:'if با شرط <span class="ltr">other = img</span>',ok:()=>hasStmt(H('coin','CollidedWith'),s=>s.s=='if'&&s.cond&&s.cond.k=='cmp'&&s.cond.o=='=')},{t:'<span class="ltr">set score.Text to score.Text + 1</span>',ok:()=>hasSet(H('coin','CollidedWith'),'score','Text')},{t:'level_number یکی زیاد و coin.Y دوباره 0 شود',ok:()=>hasStmt(H('coin','CollidedWith'),s=>s.s=='sg'&&s.n=='level_number')&&hasSet(H('coin','CollidedWith'),'coin','Y')},{t:'بازی کنید و حداقل یک سکه بگیرید (امتیاز ≥ ۱)',ok:()=>(FL['maxnum:score.Text']||0)>=1}],solve:()=>{for(let i=1;i<=6;i++)SOL[i]()},hint:'آدمک را چپ/راست ببرید تا زیر سکه بیاید. مقایسه: a = b ← سمت چپ «ورودی رویداد: other» و سمت راست «خود شیء: img».'},
+{t:'۷) افزودن صدا',mode:'d',h:'<p>از Palette بخش <b>Media</b>، یک <b>Sound</b> (Sound1) قبلاً اضافه کرده‌اید. در Designer، <b>Source</b> آن را روی فایل صوتی (<b class="ltr">coin.mp3</b>) بگذارید (در سایت اصلی با Upload File فایل را می‌آورید). سپس در Blocks هنگام برخورد، <b class="ltr">call Sound1.Play</b> را صدا بزنید.</p>'+Bk([[0,gold,'when coin.CollidedWith(other)'],[1,vio,'call Sound1.Play'],[1,'#b9961a','if other = img …']])+T('📁 در سایت اصلی به یک فایل صوتی کوتاه (coin.mp3) نیاز داری؛ هر صدای کوتاهی را می‌توانی با این نام ذخیره کنی. در این شبیه‌ساز صدا خودکار ساخته می‌شود.')+T('📢 صدای گوشی را زیاد کنید. به دلیل قفل مرورگر، گاهی صدا بعد از اولین لمس صفحه فعال می‌شود.'),
+ tasks:[{t:'Sound1.Source را در Designer روی <b class="ltr">coin.mp3</b> بگذارید',ok:()=>ctype('Sound1')=='Sound'&&C('Sound1').p.Source=='coin.mp3'},{t:'<span class="ltr">call Sound1.Play</span> را به رویداد CollidedWith اضافه کنید',ok:()=>hasStmt(H('coin','CollidedWith'),s=>s.s=='call'&&s.c=='Sound1'&&s.m=='Play')},{t:'سکه را بگیرید و صدا را بشنوید',ok:()=>!!FL['call:Sound1.Play']}],solve:()=>{for(let i=1;i<=7;i++)SOL[i]()},hint:'برای Source: سربرگ Designer ← Sound1 را انتخاب کنید ← Source. برای call: در Blocks داخل CollidedWith ← ＋ افزودن دستور ← call … ← Sound1.Play'},
+{t:'۸) مرحله، سرعت و رنگ',mode:'b',h:'<p>وقتی level_number به ۱۰ رسید (داخل then از if قبلی):</p><ul><li>stage.Text را ۱ تا زیاد کن</li><li>سرعت سکه را ۱ تا زیاد کن</li><li>رنگ Canvas را با <b>make color</b> و سه عدد تصادفی ۰ تا ۲۵۵ عوض کن</li><li>level_number را صفر کن</li></ul>'+Bk([[1,'#b9961a','if level_number = 10'],[2,grn,'then set stage.Text to stage.Text + 1'],[2,grn,'set coin.Speed to coin.Speed + 1'],[2,grn,'set Canvas1.BackgroundColor to make color(random 0..255, random 0..255, random 0..255)'],[2,org,'set global level_number to 0']])+LB('برای تست سریع‌تر، عدد ۱۰ را ۲ کنید تا زود مرحله عوض شود (بعد دوباره ۱۰ کنید).'),
+ tasks:[{t:'یک if با شرط <span class="ltr">level_number = 10</span>',ok:()=>hasStmt(H('coin','CollidedWith'),s=>s.s=='if'&&s.cond&&s.cond.k=='cmp'&&s.cond.o=='='&&s.cond.x[0]&&s.cond.x[0].k=='gv'&&s.cond.x[0].n=='level_number')},{t:'stage.Text یکی زیاد شود و coin.Speed هم',ok:()=>hasSet(H('coin','CollidedWith'),'stage','Text')&&hasSet(H('coin','CollidedWith'),'coin','Speed')},{t:'رنگ پس‌زمینهٔ Canvas1 با <span class="ltr">make color</span> تغییر کند',ok:()=>hasStmt(H('coin','CollidedWith'),s=>s.s=='set'&&s.c=='Canvas1'&&s.p=='BackgroundColor'&&s.e&&s.e.k=='color')},{t:'level_number دوباره 0 شود',ok:()=>{let n=0;const h=H('coin','CollidedWith');walkS(h?h.body:[],s=>{if(s.s=='sg'&&s.n=='level_number'&&s.e&&s.e.k=='num'&&s.e.v==0)n++});return n>=1}},{t:'تا مرحلهٔ ۲ برسید (stage ≥ ۲)',ok:()=>(FL['maxnum:stage.Text']||0)>=2}],solve:()=>{for(let i=1;i<=8;i++)SOL[i]()},hint:'داخل then‌ی if اول، دوباره ＋ افزودن دستور ← if. در شرط مقایسه a = b با get global level_number و عدد 10. برای رنگ: سوکت ← رنگ ← make color و سه تا «عدد تصادفی».'},
+{t:'۹) آزمایشگاه و انتشار',mode:'b',h:'<p>🎉 بازی کامل شد! حالا شما مهندس بازی هستید. چالش‌ها را امتحان کنید (هر کدام را که انجام دادید تیک بزنید):</p>'+T('پیش از انتشار: بازی را تست کنید، <b>APK</b> بسازید (Build)، یک <b>Key Store</b> (امضا) بسازید و با ۲ عکس باکیفیت و آیکون در فروشگاه‌هایی مثل بازار ثبت کنید.'),
+ tasks:[{t:'سکه دوم: یک Ball دیگر (coin2) بسازید و برایش Timer/Collided بنویسید',man:1},{t:'اگر سکه به زمین رسید و آدمک نگرفت، امتیاز کم شود (if در Clock1.Timer)',man:1},{t:'یک Button «شروع دوباره» بسازید که score.Text را 0 کند',man:1},{t:'رنگ آدمک/سکه را با Properties عوض کنید و سرعت آدمک را (عدد ۱۰) زیاد کنید',man:1}],solve:()=>{for(let i=1;i<=8;i++)SOL[i]()}}
+];
+
+const lbl1=()=>labels()[0]&&labels()[0].name;
+const hasTB=(h)=>{let r=false;if(h)walkS(h.body,null,e=>{if(e.k=='prop'&&ctype(e.c)=='TextBox'&&e.p=='Text')r=true});return r};
+const clickH=()=>btns().map(b=>H(b.name,'Click')).filter(Boolean);
+const ltCount=()=>Object.keys(FL).filter(k=>k.startsWith('lt:')).length;
+L1.splice(5,0,
+{t:'ورودی کاربر: TextBox و Button',sim:1,mode:'b',h:'<p><b>TextBox</b> جایی است که کاربر تایپ می‌کند. متن آن در <b class="ltr">TextBox1.Text</b> است. برنامه‌ای بسازید که اسم را بگیرد و بگوید «سلام اسم!»:</p>'+Bk([[0,gold,'when BtnGreet.Click'],[1,grn,'set Label1.Text to join("سلام ", TextBox1.Text, "!")']])+T('در Designer: یک TextBox، یک Button و یک Label بسازید (ترجیحاً Rename هم بکنید). برای join از سوکت «اتصال متن» استفاده کنید؛ ویژگی TextBox1.Text را از «ویژگی یک شیء» انتخاب کنید.')+LB('داخل گوشی اسم خودتان را بنویسید و دکمه را بزنید. بعد «!» را به «🌹» تغییر دهید.'),
+ tasks:[{t:'در Designer یک <b>TextBox</b> هم اضافه کنید',ok:()=>P.comps.some(c=>c.type=='TextBox')},{t:'Click یک Button: <span class="ltr">set Label.Text to join(…)</span> با ویژگی TextBox.Text',ok:()=>clickH().some(h=>hasStmt(h,s=>s.s=='set'&&ctype(s.c)=='Label'&&s.p=='Text'&&s.e&&s.e.k=='join')&&hasTB(h))},{t:'در گوشی اسمی تایپ کنید و دکمه را بزنید',ok:()=>!!FL.click&&clickH().some(hasTB)}],
+ solve:()=>{ensure('Label','Label1','Screen1');ensure('TextBox','TextBox1','Screen1',{Hint:'اسم شما'});ensure('Button','BtnGreet','Screen1',{Text:'بگو سلام'});setH(EV('BtnGreet','Click',[SET(lbl1(),'Text',JN(S_('سلام '),PR('TextBox1','Text'),S_('!')))]))},hint:'ابتدا در Designer ＋ TextBox. سپس Blocks ← بلوک جدید ← when …Click ← set Label.Text to ← سوکت: «اتصال متن (join)» ← در سوکت وسط ← ویژگی یک شیء ← TextBox1 ← Text.'},
+{t:'تصمیم‌گیری: if و else',sim:1,mode:'b',h:'<p>برنامه‌ای بنویسید که سن را بگیرد: اگر ۱۸ یا بیشتر بود «مجاز» و در غیر این صورت «غیرمجاز» را نشان دهد.</p>'+Bk([[0,gold,'when BtnCheck.Click'],[1,'#b9961a','if TextBox1.Text ≥ 18'],[2,grn,'then set Label1.Text to "مجاز"'],[1,'#b9961a','else'],[2,grn,'set Label1.Text to "غیرمجاز"']])+T('شرط باید true یا false بدهد؛ از بخش «مقایسه» استفاده کنید. اگر کاربر عدد ننویسد، خطای «عدد نیست» را می‌بینید.')+LB('عدد 17، 18 و بعد «abc» را بنویسید. ≥ را به > تبدیل کنید و با عدد 18 دوباره امتحان کنید؛ چه فرقی کرد؟'),
+ tasks:[{t:'<b>if … then … else</b> داخل Click یک دکمه',ok:()=>clickH().some(h=>hasStmt(h,s=>s.s=='if'&&s.els))},{t:'شرط از نوع مقایسه (≥) با TextBox.Text',ok:()=>clickH().some(h=>hasStmt(h,s=>s.s=='if'&&s.cond&&s.cond.k=='cmp'&&s.cond.o=='≥'))&&clickH().some(hasTB)},{t:'هر دو حالت را در گوشی امتحان کنید (دو متن متفاوت در Label ظاهر شود)',ok:()=>ltCount()>=2&&!!FL.click}],
+ solve:()=>{ensure('Label','Label1','Screen1');ensure('TextBox','TextBox1','Screen1',{Hint:'سن'});ensure('Button','BtnCheck','Screen1',{Text:'بررسی'});setH(EV('BtnCheck','Click',[IF(CM('≥',PR('TextBox1','Text'),N(18)),[SET(lbl1(),'Text',S_('مجاز'))],[SET(lbl1(),'Text',S_('غیرمجاز'))])]))},hint:'در منوی افزودن دستور «if … then … else» را بزنید. در سوکت شرط: مقایسه ← a ≥ b. سمت چپ: ویژگی TextBox1.Text، سمت راست: عدد 18.'}
+);
+const LES={1:L1,2:L2};
+/* ===== مدیریت درس ===== */
+let LS={1:0,2:0},DN={1:{},2:{}},MAN={},UND=[];
+(function load(){try{const d=JSON.parse(localStorage.getItem('ai2tut_v2')||'null');if(d&&d.p1&&d.p1.comps&&d.p2&&d.p2.comps){PRJ[1]=d.p1;PRJ[2]=d.p2;LS=d.s||LS;P=PRJ[1]}}catch(e){}})();
+function renderDots(){const d=$('#dots');d.innerHTML='';LES[part].forEach((s,i)=>d.append(el('i',{class:(i==LS[part]?'on ':'')+(DN[part][i]?'dn':''),onclick:()=>goStep(i)},i+1)))}
+function goStep(i){LS[part]=Math.max(0,Math.min(LES[part].length-1,i));FL={};UND=[];persist();showStep()}
+function showStep(){const s=LES[part][LS[part]];renderDots();$('#ltitle').textContent=s.t;$('#lbody').innerHTML=s.h;$('#hint').classList.add('hide');
+ if(s.lab)$('#lbody').insertAdjacentHTML('beforeend',LB(s.lab));
+ const wg=$('#wg');wg.innerHTML='';if(s.w)WID[s.w](wg);if(s.quiz)wg.append(quiz(s.quiz));
+ $('#wk').classList.toggle('hide',!(part==2||s.sim));
+ const a=$('#acts');a.innerHTML='';if(s.hint)a.append(el('button',{class:'btn',onclick:()=>{const h=$('#hint');h.innerHTML='💡 '+s.hint;h.classList.toggle('hide')}},'💡 راهنما'));
+ if(s.solve){a.append(el('button',{class:'btn solve',onclick:()=>{UND.push(JSON.stringify(P));s.solve();sel='Screen1';renderBlocks();renderDesigner();touch();toast('انجام شد — برای بازگشت دکمهٔ «برگردان» را بزنید');showStep2()}},'✨ نشانم بده (انجام خودکار)'));a.append(el('button',{class:'btn',id:'und',onclick:()=>{if(UND.length){const o=JSON.parse(UND.pop());P.comps=o.comps;P.blocks=o.blocks;PRJ[part]=P;sel='Screen1';renderBlocks();renderDesigner();touch();showStep2()}}},'↩ برگردان'))}
+ if(part==2||s.sim)a.append(el('button',{class:'btn',style:'background:var(--ac);color:#fff;border-color:var(--ac)',onclick:()=>$('#wk').scrollIntoView({behavior:'smooth'})},'🛠 برو به کارگاه ⬇'));$('#np').disabled=LS[part]==0;$('#nn').disabled=LS[part]==LES[part].length-1;
+ if(s.sim||part==2){if(s.mode)setMode(s.mode);renderPhone()}else stopRun();
+ updTasks();window.scrollTo({top:0,behavior:'smooth'})}
+function showStep2(){const u=$('#und');if(u)u.disabled=!UND.length}
+function updTasks(){const s=LES[part][LS[part]],ul=$('#tasks');ul.innerHTML='';const win=$('#win');const tb=$('#tbar');if(!s.tasks){win.classList.add('hide');tb.classList.add('hide');return}tb.classList.remove('hide');let all=true;
+ s.tasks.forEach((t,i)=>{let ok;if(t.man){const k=part+':'+LS[part]+':'+i;ok=!!MAN[k];const li=el('li',{class:ok?'ok':'',style:'cursor:pointer',onclick:()=>{MAN[k]=!MAN[k];updTasks()}},el('b',{class:'ck'},ok?'✓':''),el('span',{html:''}));li.lastChild.innerHTML=t.t;ul.append(li);if(!ok)all=false;return}
+  try{ok=!!t.ok()}catch(e){ok=false}if(!ok)all=false;const li=el('li',{class:ok?'ok':''},el('b',{class:'ck'},ok?'✓':''),el('span'));li.lastChild.innerHTML=t.t;ul.append(li)});
+ const wasDone=DN[part][LS[part]];DN[part][LS[part]]=all;if(all!=!!wasDone)renderDots();
+ const nd=s.tasks.filter((t,i)=>t.man?MAN[part+':'+LS[part]+':'+i]:(()=>{try{return t.ok()}catch(e){return false}})()).length;const nx=s.tasks.findIndex((t,i)=>!(t.man?MAN[part+':'+LS[part]+':'+i]:(()=>{try{return t.ok()}catch(e){return false}})()));tb.classList.toggle('done',all);$('#tcnt').textContent=nd+'/'+s.tasks.length;const tx=document.createElement('div');tx.innerHTML=all?'🎉 این گام کامل شد!':'<b>کار بعدی:</b> '+s.tasks[nx].t;$('#ttxt').textContent=tx.textContent;$('#tnext').classList.toggle('hide',!all||LS[part]>=LES[part].length-1);win.classList.toggle('hide',!all);if(all)win.textContent=LS[part]<LES[part].length-1?'🎉 آفرین! این گام کامل شد — گام بعد را بزنید.':'🏆 همهٔ چالش‌ها تمام شد!';showStep2()}
+function quiz(items){const box=el('div',{class:'qz'});items.forEach(q=>{const d=el('div',{class:'q'},el('b',{},q.q));const fb=el('div',{style:'font-size:14px;color:var(--ok)'});q.o.forEach((o,i)=>{const lb=el('label',{onclick:()=>{$$('label',d).forEach(x=>x.className='');lb.className=i==q.a?'ok':'no';fb.textContent=i==q.a?'✅ '+q.y:'❌ دوباره فکر کنید'}},o);d.append(lb)});d.append(fb);box.append(d)});return box}
+/* ===== تمرین‌های بخش ۱ ===== */
+const WID={
+login(w){const S=[['صفحه اصلی سایت appinventor.mit.edu','Create Apps!'],['Choose an account (حساب Gmail را انتخاب کنید)','example@gmail.com'],['Sign in to App Inventor Authentication','Continue'],['Terms of Service','I accept the terms of service'],['MIT App Inventor Survey','Skip for Now, go to MIT App Inventor'],['Welcome to App Inventor!','Continue']];
+ const wrong=['Cancel','Back','Sign out'];
+ function st(k){w.innerHTML='';if(k>=S.length){w.append(el('div',{class:'win'},'🎉 وارد App Inventor شدید! گام بعد: ساخت پروژه.'),el('button',{class:'btn',onclick:()=>st(0)},'↺ دوباره تمرین کن'));return}
+  const m=el('small',{style:'color:#c00'}),dn=el('input',{type:'checkbox'});const opts=[S[k][1]].concat(k==2?['Cancel']:k==3?['I do not accept']:[]);
+  const f=el('div',{class:'fk'},el('div',{style:'color:#888;font-size:12px'},'مرحله '+(k+1)+' از '+S.length),el('b',{},S[k][0]),k==5?el('div',{},el('label',{},dn,' Do Not Show Again')):null,el('div',{},opts.map(o=>el('button',{class:'gb'+(o==S[k][1]?'':' g'),onclick:()=>{if(o!=S[k][1]){m.textContent='این دکمه درست نیست؛ کتاب می‌گوید «'+S[k][1]+'»';return}if(k==5&&!dn.checked){m.textContent='اول Do Not Show Again را تیک بزنید';return}st(k+1)}},o))),m);w.append(f)}st(0)},
+proj(w){const i=el('input',{type:'text',value:'Test 1'}),m=el('div',{style:'min-height:24px'});const f=el('div',{class:'fk'},el('b',{},'Create new App Inventor project'),el('div',{},'Project name: ',i),el('div',{},el('button',{class:'gb',onclick:()=>{const v=i.value.trim(),n=v.replace(/\s+/g,'_');m.style.color='#c00';if(!v){m.textContent='❌ نام نباید خالی باشد';return}if(/[^\x00-\x7F]/.test(v)){m.textContent='❌ نام باید انگلیسی باشد (حروف فارسی مجاز نیست)';return}if(!/^[A-Za-z]/.test(n)){m.textContent='❌ نام باید با حرف انگلیسی شروع شود';return}if(/[^A-Za-z0-9_]/.test(n)){m.textContent='❌ علائم ویژه مجاز نیست';return}m.style.color='#1f9d55';m.textContent='✅ پروژه ساخته شد: '+n+(n!=v?'   (فاصله به _ تبدیل شد)':'')}},'OK'),el('button',{class:'gb g',onclick:()=>{i.value='Test 1';m.textContent=''}},'Cancel')),m);w.append(f)},
+conn(w){const code='kqtmzr';let wifi=true;const inp=el('input',{type:'text',placeholder:'six-letter code',maxlength:6,onpaste:e=>{e.preventDefault();m.style.color='#c00';m.textContent='⚠ کد را تایپ کنید، نه کپی!'}}),m=el('div',{style:'min-height:24px'}),wf=el('input',{type:'checkbox',checked:true,onchange:e=>{wifi=e.target.checked}});
+ w.append(el('div',{class:'fk'},el('b',{},'سایت: Connect ▸ AI Companion'),el('div',{style:'font-size:30px;letter-spacing:6px;text-align:center;font-family:monospace'},code),el('div',{style:'font-size:12px;color:#666'},'(یک کد شش‌حرفی که روی صفحه نمایش داده می‌شود)')),
+ el('div',{class:'fk'},el('b',{},'📱 MIT AI2 Companion'),el('div',{},el('label',{},wf,' گوشی و رایانه روی یک Wi‑Fi هستند')),inp,el('button',{class:'gb',onclick:()=>{m.style.color='#c00';if(!wifi){m.textContent='❌ خطا: دستگاه‌ها روی یک شبکه نیستند؛ هر دو را به یک Wi‑Fi وصل کنید';return}if(inp.value.trim()!=code){m.textContent='❌ کد اشتباه است (حروف کوچک، شش‌تایی)';return}m.style.color='#1f9d55';m.textContent='✅ متصل شد! برنامه روی گوشی اجرا می‌شود و تغییرات بلوک‌ها زنده دیده می‌شود.'}},'Connect with code'),m))},
+apk(w){const out=el('div'),bar=el('i'),pr=el('div',{class:'prog hide'},bar);
+ function build(t){out.innerHTML='';if(t=='aab'){out.append(el('div',{style:'color:#c00'},'⚠ فایل .aab فقط برای آپلود در Google Play است؛ QR یا لینک نصب مستقیم ندارد. برای نصب روی گوشی، apk بسازید.'));return}
+  pr.classList.remove('hide');let p=0;bar.style.width='0';const iv=setInterval(()=>{p+=4+Math.random()*8;bar.style.width=Math.min(100,p)+'%';if(p>=100){clearInterval(iv);pr.classList.add('hide');out.append(el('div',{style:'color:#1f9d55'},'✅ ساخته شد: MarioCoin.apk'),el('button',{class:'gb',onclick:()=>toast('در سایت واقعی فایل دانلود می‌شود')},'⬇ Download .apk now'),el('button',{class:'gb g',onclick:()=>toast('QR code برای نصب با اسکن')},'QR code'))}},120)}
+ w.append(el('div',{class:'fk'},el('b',{},'منوی Build'),el('div',{},el('button',{class:'gb',onclick:()=>build('apk')},'Android App (.apk)'),el('button',{class:'gb g',onclick:()=>build('aab')},'Android App Bundle (.aab)')),pr,out))}
+};
+/* ===== راه‌اندازی ===== */
+function setMode(m){mode=m;$('#mD').classList.toggle('on',m=='d');$('#mB').classList.toggle('on',m=='b');$('#designer').classList.toggle('hide',m!='d');$('#blocks').classList.toggle('hide',m!='b');$('#qpal').classList.toggle('hide',m!='d');if(m=='b'){renderBlocks();startRun()}else{stopRun();renderDesigner()}}
+$('#mD').onclick=()=>setMode('d');$('#mB').onclick=()=>setMode('b');
+$('#run').onclick=()=>{if(R)stopRun();else startRun()};
+$('#rst').onclick=()=>{if(confirm('پروژهٔ این بخش از اول ساخته شود؟')){PRJ[part]=newProject();P=PRJ[part];sel='Screen1';FL={};stopRun(true);setRunUI();renderDesigner();renderBlocks();renderPhone();touch();showStep()}};
+const ZS=[1,.8,.6];function applyZ(){const fit=Math.min(1,(innerWidth-24)/344);$('#phone').style.zoom=Math.min(ZS[zoomIdx],fit)}
+$('#zm').onclick=()=>{window.zUser=1;zoomIdx=(zoomIdx+1)%3;applyZ()};window.addEventListener('resize',applyZ);
+$('#fold').onclick=()=>{const z=$('#pz');z.classList.toggle('fold');$('#fold').textContent=z.classList.contains('fold')?'🔼 شبیه‌ساز':'🔽 شبیه‌ساز'};
+(function(){let off=0;try{off=localStorage.getItem('ai2_help')=='0'}catch(e){}if(off)$('#help').classList.add('hide');$('#helpx').onclick=()=>{$('#help').classList.add('hide');try{localStorage.setItem('ai2_help','0')}catch(e){}}})();
+function switchPart(n){if(innerWidth<900&&!window.zUser){zoomIdx=n==1?1:2;applyZ()}stopRun(true);part=n;P=PRJ[part];sel='Screen1';FL={};$('#t1').classList.toggle('on',n==1);$('#t2').classList.toggle('on',n==2);renderDesigner();renderBlocks();setMode('d');renderPhone();showStep()}
+$('#t1').onclick=()=>switchPart(1);$('#t2').onclick=()=>switchPart(2);
+$('#tnext').onclick=()=>goStep(LS[part]+1);$('#tup').onclick=()=>$('#lesson').scrollIntoView({behavior:'smooth'});
+$('#np').onclick=()=>goStep(LS[part]-1);$('#nn').onclick=()=>goStep(LS[part]+1);
+$('#theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=(r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark'?'light':'dark'};
+document.addEventListener('click',e=>{const r=e.target.closest('.ref');if(!r)return;const id={palette:'pn-palette',viewer:'pcol',comps:'pn-comps',props:'pn-props'}[r.dataset.hl];const t=document.getElementById(id);if(!t)return;if(mode!='d'&&r.dataset.hl!='viewer')setMode('d');t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
+zoomIdx=innerWidth<900?1:0;applyZ();renderPalette();
+window.addEventListener('beforeunload',()=>{});
+switchPart(1);
+</script></body></html>
