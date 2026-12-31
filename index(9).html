@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خط‌های بلوری</title>
+<meta name="claude:search" content="بازی خط و نقطه‌ی فارسی برای گوشی با صد مرحله، دو نفره یا با ربات. بازیکن مقابل ربات خط می‌کشد و خانه می‌گیرد، با ستاره، بمب، خانه‌ی خالی و حرکت دوبل. A Persian dots and boxes game.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(#27205c,#0f4c63);color:#fff;font:500 15px Vazirmatn,Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;text-align:center;-webkit-tap-highlight-color:transparent}
+h1{font-size:22px;font-weight:900;margin:10px}
+#score{display:flex;gap:12px}
+#score div{padding:6px 20px;border-radius:14px;background:#ffffff18;border-bottom:4px solid #0005;font-weight:900}
+#score .on{background:#ffffff38;outline:2px solid #ffd166}
+p{margin:8px 12px;min-height:24px}
+canvas{touch-action:manipulation;max-width:100%}
+button{font:900 15px Vazirmatn,Tahoma,sans-serif;border:0;border-radius:14px;padding:10px 18px;margin:4px;background:#ffd166;color:#2b1d00;border-bottom:4px solid #b8860b}
+button:disabled{opacity:.4}
+.bar{display:flex;gap:8px;align-items:center;justify-content:center;margin:8px}
+button{display:inline-flex;padding:9px 12px;margin:0}
+[hidden]{display:none!important}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#score div,#title{display:flex;gap:6px;align-items:center;font-weight:900}
+#me svg{color:#2ee6c5}#ai svg{color:#ff5c9a}#dbl.on{background:#2ee6c5}#st svg{width:32px;height:32px;color:#ffd166}
+#rule{position:fixed;inset:0;overflow:auto;padding:16px;background:#12122af5;z-index:2}.w{padding:8px;border-radius:12px;border:1px solid #fff6}
+#msg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pop{position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);z-index:3;padding:14px 22px;border-radius:16px;background:#000e;border:2px solid #ffd166;font-weight:900;white-space:nowrap;pointer-events:none}
+button,#score div,#title{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+</style></head><body>
+<div class="bar"><button id="mode" aria-label="تعداد بازیکن"></button><div id="score"><div id="me"></div><div id="ai"></div></div><div id="title"></div></div>
+<canvas id="cv"></canvas>
+<div class="bar"><span id="st"></span><button id="dbl" aria-label="حرکت دوبل"></button><button id="re" aria-label="از اول"></button><button id="snd" aria-label="صدا"></button><button id="info" aria-label="راهنما"></button><button id="next" aria-label="مرحله‌ی بعد" hidden></button></div>
+<div id="rule" hidden><h2>معرفی خط‌های بلوری</h2><p>بین دو نقطه خط بکشید. با کشیدن ضلع چهارم، خانه مال شما می‌شود و دوباره بازی می‌کنید. امتیاز بیشتر برنده است.</p><p>خانه‌ی معمولی <bdi dir="ltr">+۱</bdi> ، ⭐ <bdi dir="ltr">+۳</bdi> ، 💣 <bdi dir="ltr">−۲</bdi></p><p><b>🎁 جایزه:</b> هر ۳ خانه‌ای که بگیرید (بدون بمب) یک جایزه‌ی «دو خط پشت سر هم» می‌دهد. جایزه‌ها تا پایان همان دور می‌مانند.</p><p class="w" style="background:#2b2470"><b>معمولی</b> (مرحله‌ی ۱ تا ۲۰): قانون‌های اصلی</p><p class="w" style="background:#0a6e86"><b>❄️ یخ</b> (مرحله‌ی ۲۱ تا ۴۰): بستن خانه‌ی یخی نوبت اضافه نمی‌دهد</p><p class="w" style="background:#99330f"><b>⏱️ زمان</b> (مرحله‌ی ۴۱ تا ۶۰): هر حرکت ۱۵ ثانیه، وگرنه خطی تصادفی کشیده می‌شود</p><p class="w" style="background:#1f6b38"><b>؟ مه</b> (مرحله‌ی ۶۱ تا ۸۰): محتوای خانه تا کشیدن دو ضلع پنهان است</p><p class="w" style="background:#7a1466"><b>✨ ترکیبی</b> (مرحله‌ی ۸۱ تا ۱۰۰): یخ، زمان و مه با هم</p><p><b>طراح: برنامه نویس علاقمند به بازی سازی</b></p><button>بستن</button></div><div id="pop" role="status" hidden></div><div id="msg" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+// [ستون، ردیف، ستاره، بمب، خالی، هوش ربات]
+const L=Array.from({length:100},(_,i)=>{const w=3+Math.min(3,i/12|0),h=Math.min(8,w+Math.min(2,(i+6)/18|0)),n=w*h;
+ return[w,h,i&&Math.min(6,1+(i/15|0)),n*Math.min(.32,i*.004)|0,i<8?0:n*(i%5)*.035|0,Math.min(1,i/35)]});
+const P={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+duo:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-6 12-6 12 0M17 15c3 0 4 2 4 4"/>',
+bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v1M15 13v1"/>',
+dbl:'<path d="M4 4v16h16"/><circle cx="4" cy="4" r="2.5" fill="currentColor"/><circle cx="4" cy="20" r="2.5" fill="currentColor"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><text x="15" y="12" text-anchor="middle" font-size="14" font-weight="900" stroke="none" fill="currentColor">۲</text>',re:'<path d="M4 12a8 8 0 1 0 3-6M7 2v4h4"/>',
+next:'<path d="M15 5l-7 7 7 7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.1"/>',
+flag:'<path d="M5 21V4h13l-3 4 3 4H5"/>',win:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v5M8 20h8"/>',
+lose:'<circle cx="12" cy="12" r="9"/><path d="M8 17c2-3 6-3 8 0M9 9v1M15 9v1"/>',draw:'<path d="M6 9h12M6 15h12"/>'};
+const ic=n=>'<svg viewBox="0 0 24 24">'+P[n]+'</svg>';
+for(const n of ['dbl','re','next','info'])$(n).innerHTML=ic(n);
+$('info').onclick=()=>$('rule').hidden=!$('rule').hidden;
+$('rule').onclick=()=>$('rule').hidden=true;
+const fa=n=>n.toLocaleString('fa-IR');
+let lv=0;try{lv=Math.min(+localStorage.lv||0,L.length-1)}catch(e){}
+let W,H,cells,edges,turn,sc,extra,used,over,S,O=22,parts=[],game=0,last,two=false,T,fog,timer,deadline;
+const name=p=>two?'بازیکن '+fa(p):p==1?'شما':'ربات';
+function start(){
+ $('mode').innerHTML=ic(two?'duo':'bot');$('st').innerHTML='';$('rule').hidden=true;
+ const [w,h,st,bm,ho,ai]=L[lv];W=w;H=h;game++;
+ const types=Array(w*h).fill(1);let i=0;
+ for(const [n,v] of [[st,3],[bm,-2],[ho,0]])for(let k=0;k<n;k++)types[i++]=v;
+ types.sort(()=>Math.random()-.5);
+ cells=[];edges=new Map();
+ types.forEach((v,i)=>{if(!v)return;const x=i%w,y=i/w|0;
+  const es=[['h',x,y],['h',x,y+1],['v',x,y],['v',x+1,y]].map(([d,a,b])=>{const k=d+a+'_'+b;if(!edges.has(k))edges.set(k,{d,x:a,y:b,o:0,c:[]});return edges.get(k)});
+  const c={x,y,v,es,o:0};cells.push(c);es.forEach(e=>e.c.push(c))});
+ turn=1;sc=[0,0,0];extra=over=false;used=[0,0,0];used.n=[0,0,0];
+ T=lv/20|0;fog=T==3||T==4;timer=T==2||T==4;
+ cells.forEach(c=>c.ice=(T==1||T==4)&&Math.random()<.18);
+ deadline=performance.now()+15000;
+ document.body.style.background=['linear-gradient(#2b2470,#12122a)', 'linear-gradient(#0a6e86,#12122a)', 'linear-gradient(#99330f,#12122a)', 'linear-gradient(#1f6b38,#12122a)', 'linear-gradient(#7a1466,#12122a)'][T];last=null;parts=[];
+ S=Math.min((Math.min(innerWidth,460)-2*O)/w,(innerHeight-150)/h,90);S=Math.max(S,Math.min(40,(innerWidth-2*O)/w));
+ const d=devicePixelRatio||1,cw=S*w+2*O,ch=S*h+2*O;
+ cv.width=cw*d;cv.height=ch*d;cv.style.width=cw+'px';g.setTransform(d,0,0,d,0,0);
+ $('title').innerHTML=ic('flag')+fa(lv+1)+['','❄️','⏱️','؟','✨'][T];
+ $('next').hidden=true;say(['','خانه‌ی یخی امتیاز دارد ولی نوبت اضافه نمی‌دهد.','برای هر حرکت ۱۵ ثانیه وقت دارید.','ستاره و بمب تا کشیدن دو ضلع پنهان‌اند.','یخ، زمان و مه با هم!'][T]||(two?'نوبت بازیکن ۱. ':'نوبت شماست. ')+'بین دو نقطه را لمس کنید.');hud();
+}
+const say=t=>$('msg').textContent=t;
+let ac,mute=false;
+function snd(...f){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();f.forEach((hz,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=hz;v.gain.setValueAtTime(.2,t);v.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.16)})}catch(e){}}
+const spk='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/>';
+const muteIcon=()=>$('snd').innerHTML=spk+(mute?'<path d="M16 9l6 6M22 9l-6 6"/>':'<path d="M16 9q3 3 0 6M19 6q6 6 0 12"/>')+'</svg>';
+$('snd').onclick=()=>{mute=!mute;muteIcon();snd(660)};muteIcon();
+function hud(){$('me').innerHTML=ic('user')+fa(sc[1]);$('ai').innerHTML=ic(two?'user':'bot')+fa(sc[2]);$('dbl').className=extra?'on':'';$('dbl').innerHTML=ic('dbl')+fa(used[two?turn:1]);
+ $('me').className=turn==1?'on':'';$('ai').className=turn==2?'on':'';
+ $('dbl').disabled=!used[turn]||extra||over||(!two&&turn!=1)}
+const sides=c=>c.es.filter(e=>e.o).length;
+function play(e){
+ e.o=turn;last=e;snd(330);deadline=performance.now()+15000;let got=false;
+ for(const c of e.c)if(!c.o&&sides(c)==4){c.o=turn;sc[turn]+=c.v;c.v<0?snd(160,100):c.v>1?snd(660,880,1320):snd(520,780);if(c.v>0&&++used.n[turn]%3==0)used[turn]++;if(!c.ice)got=true;
+  for(let k=0;k<18;k++)parts.push({x:O+(c.x+.5)*S,y:O+(c.y+.5)*S,a:Math.random()*7,s:1+Math.random()*3,l:1,col:c.v<0?'#ff5d5d':'#ffd166'})}
+ if(got&&navigator.vibrate)navigator.vibrate(30);
+ if(cells.every(c=>c.o))return end();
+ if(!got){if(extra){extra=false;say('یک حرکت دیگر دارید.')}else turn=3-turn}
+ hud();
+ if(two)say('نوبت '+name(turn)+(got?'؛ دوباره بکشید.':'.'));
+ else if(turn==2){say('ربات فکر می‌کند…');const id=game;setTimeout(()=>id==game&&bot(),550)}
+ else if(got)say('خانه گرفتید! دوباره بکشید.');else if(e.o==2)say('نوبت شماست.');
+}
+function bot(){
+ const free=[...edges.values()].filter(e=>!e.o),smart=Math.random()<L[lv][5];
+ const rank=e=>{let s=Math.random();
+  for(const c of e.c){const n=sides(c);
+   if(n==3)s+=c.v>0?100*c.v:-60;
+   else if(n==2&&smart)s+=c.v>0?-20*c.v-chain(c,e):15}
+  return s};
+ play(free.map(e=>[rank(e),e]).sort((a,b)=>b[0]-a[0])[0][1]);
+}
+// طول زنجیره‌ای که به حریف داده می‌شود
+function chain(c,first){const seen=new Set([c]),used=new Set([first]),q=[c];let t=0;
+ while(q.length){const a=q.pop();t+=a.v;for(const e of a.es)if(!e.o&&!used.has(e)){used.add(e);for(const b of e.c)if(!seen.has(b)&&sides(b)>=2){seen.add(b);q.push(b)}}}
+ return t*5}
+function end(){over=true;hud();const win=sc[1]>sc[2];pop(sc[1]==sc[2]?'🤝 مساوی شد!':two?'🏆 '+name(win?1:2)+' برنده شد!':win?'🏆 شما برنده شدید!':'🤖 ربات برنده شد');setTimeout(()=>two||win?snd(523,659,784,1047):snd(392,330,262),350);$('st').innerHTML=ic(sc[1]==sc[2]?'draw':two||win?'win':'lose');if(two&&sc[1]!=sc[2])$(win?'me':'ai').className='on';
+ if(two){$('next').hidden=lv>=L.length-1;return say(sc[1]==sc[2]?'مساوی شد!':name(win?1:2)+' برنده شد!')}
+ if(win&&lv<L.length-1){$('next').hidden=false;try{localStorage.lv=lv+1}catch(e){}}
+ say(win?(lv<L.length-1?'بردید! مرحله‌ی بعد باز شد.':'قهرمان شدید! همه‌ی مرحله‌ها تمام شد.'):'این دور را نبردید. «از اول» را بزنید.')}
+const pos=e=>[O+(e.x+(e.d=='h'?.5:0))*S,O+(e.y+(e.d=='v'?.5:0))*S];
+cv.onpointerdown=ev=>{if((!two&&turn!=1)||over)return;const r=cv.getBoundingClientRect(),k=parseFloat(cv.style.width)/r.width,x=(ev.clientX-r.left)*k,y=(ev.clientY-r.top)*k;
+ let best,bd=S*.45;for(const e of edges.values()){const [a,b]=pos(e),d=Math.hypot(x-a,y-b);if(!e.o&&d<bd){bd=d;best=e}}
+ if(best)play(best)};
+function box(x,y,w,h,r,c){g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()}
+function draw(t){
+ g.clearRect(0,0,cv.width,cv.height);
+ for(const c of cells){const x=O+c.x*S+6,y=O+c.y*S+6,s=S-12,up=c.o?6:2;
+  box(x,y,s,s,10,c.o==1?'#0b7a6e':c.o==2?'#8e2457':'#0004');
+  box(x,y-up,s,s,10,c.o==1?'#2ee6c5':c.o==2?'#ff5c9a':'#ffffff14');
+  if(c.ice&&!c.o)box(x,y-up,s,s,10,'#9be7ff55');
+  const hide=fog&&!c.o&&sides(c)<2,icon=hide?'؟':c.v>1?'⭐':c.v<0?'💣':c.ice?'❄️':'';
+  if(icon){g.font=S*.4+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(icon,x+s/2,y+s/2-up+Math.sin(t/400+c.x)*2)}}
+ g.lineCap='round';
+ for(const e of edges.values()){const x=O+e.x*S,y=O+e.y*S,dx=e.d=='h'?S:0,dy=S-dx;
+  const line=(w,c,o)=>{g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.moveTo(x,y+o);g.lineTo(x+dx,y+dy+o);g.stroke()};
+  if(!e.o){line(4,'#ffffff22',0);continue}
+  line(9,'#0007',5);g.shadowColor=e.o==1?'#2ee6c5':'#ff5c9a';g.shadowBlur=e==last?22:10;line(9,g.shadowColor,0);g.shadowBlur=0;line(3,'#ffffffaa',-2)}
+ const dots=new Set();for(const c of cells)for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]])dots.add((c.x+a)+','+(c.y+b));
+ for(const d of dots){const [a,b]=d.split(','),x=O+a*S,y=O+b*S,gr=g.createRadialGradient(x-3,y-3,1,x,y,9);
+  gr.addColorStop(0,'#fff');gr.addColorStop(1,'#8fa4ff');g.fillStyle=gr;g.beginPath();g.arc(x,y,8,0,7);g.fill()}
+ parts=parts.filter(p=>(p.l-=.025)>0);
+ for(const p of parts){p.x+=Math.cos(p.a)*p.s;p.y+=Math.sin(p.a)*p.s;g.globalAlpha=p.l;box(p.x,p.y,6,6,2,p.col)}
+ g.globalAlpha=1;
+ if(!$('rule').hidden)deadline=performance.now()+15000;
+ if(timer&&!over&&(two||turn==1)){const left=(deadline-performance.now())/15000;
+  if(left<=0){const f=[...edges.values()].filter(e=>!e.o);play(f[Math.random()*f.length|0])}
+  else box(O,3,S*W*left,6,3,left<.3?'#ff5d5d':'#ffd166')}
+ requestAnimationFrame(draw)}
+$('mode').onclick=()=>{two=!two;start()};
+$('dbl').onclick=()=>{extra=true;used[turn]--;hud();say('بعد از خط بعدی، یک خط دیگر هم می‌کشید.')};
+$('re').onclick=start;$('next').onclick=()=>{lv++;start()};
+let popT;
+function pop(text){const p=$('pop');p.textContent=text;p.hidden=false;clearTimeout(popT);popT=setTimeout(()=>p.hidden=true,2500)}
+for(const [id,tip] of Object.entries({mode:'تغییر حالت: ربات یا دو نفره',me:'امتیاز شما (بازیکن ۱)',ai:'امتیاز حریف',title:'شماره‌ی مرحله',dbl:'جایزه: دو خط پشت سر هم',re:'شروع دوباره',snd:'قطع یا وصل صدا',info:'معرفی و قانون‌ها',next:'مرحله‌ی بعد'})){
+ const el=$(id);let h,long=false;if(!el.addEventListener)continue;el.title=tip;
+ el.addEventListener('pointerdown',()=>{long=false;h=setTimeout(()=>{long=true;pop(tip)},500)});
+ for(const n of ['pointerup','pointerleave','pointercancel'])el.addEventListener(n,()=>clearTimeout(h));
+ el.addEventListener('click',e=>{if(long){e.stopImmediatePropagation();long=false}},true)}
+start();$('rule').hidden=false;requestAnimationFrame(draw);
+</script></body></html>
